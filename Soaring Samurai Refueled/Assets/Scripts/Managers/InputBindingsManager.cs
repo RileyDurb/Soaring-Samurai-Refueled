@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,12 +12,15 @@ public class InputBindingsManager : MonoBehaviour
         public int PlayerIndex;
         public string CurrentInputMappingName;
     }
+    
     // Public events
     public Action<int, string> OnInputMappingSwitch; // Called when input mapping is switched. Param1: Player index whose mapping was switched. param2: new input mapping name
 
     List<PlayerInputBindingInfo> mPlayerBindingInfo = new List<PlayerInputBindingInfo>();
 
     PlayerInput mCurrRebindingPlayerInput;
+
+    [SerializeField] InputRebindingOptionSettings mSettings;
 
     // Start is called before the first frame update
     void Start()
@@ -65,4 +69,44 @@ public class InputBindingsManager : MonoBehaviour
         return mCurrRebindingPlayerInput;
     }
 
+    public void SaveInputBindings(int playerIndex, InputActionMap mapToSaveFrom)
+    {
+        string currBindingOverridesJSON = mapToSaveFrom.SaveBindingOverridesAsJson();
+
+        string saveFilepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "/Settings";
+
+        // Make a telemetry directory if it doesn't already exist
+        if (Directory.Exists(saveFilepath) == false)
+        {
+            Directory.CreateDirectory(saveFilepath);
+        }
+
+        saveFilepath += "/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        StreamWriter writer = new StreamWriter(saveFilepath, false);
+
+        writer.WriteLine(currBindingOverridesJSON);
+        writer.Close();
+
+    }
+
+
+    public void LoadInputBindings(int playerIndex, InputActionMap mapToLoadOnto)
+    {
+        string filepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "/Settings/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        if (File.Exists(filepath) == false)
+        {
+            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} do not exist");
+            return;
+        }
+
+        string readBindingOverridesJSON = File.ReadAllText(filepath);
+
+        if (readBindingOverridesJSON == "\r\n")
+        {
+            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} exist, but contain no remaps");
+            return;
+        }
+
+        mapToLoadOnto.LoadBindingOverridesFromJson(readBindingOverridesJSON);
+    }
 }

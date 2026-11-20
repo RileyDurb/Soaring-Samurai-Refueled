@@ -49,6 +49,10 @@ public class PlayerInputHandler : MonoBehaviour
                     input.SwitchCurrentActionMap(inputBindingsInfo.CurrentInputMappingName);
                 }
 
+                //PlayerProfileManager playerProfileMan = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>();
+
+                inputBindingsMan.LoadInputBindings(input.playerIndex, input.currentActionMap);
+
 
                 // Player setup finished, tell match state manager that this player has joined
                 LevelScopeManagers.Instance.GetComponent<MatchStateManager>().OnPlayerJoined.Invoke(input.playerIndex);

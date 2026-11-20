@@ -6,7 +6,6 @@ using UnityEditor;
 #endif
 using UnityEngine;
 using System.IO;
-using static FileIOHandler;
 using static RuntimeEditableDataManager.StatsVersionData;
 using Unity.VisualScripting;
 using System.Linq;
@@ -72,10 +71,10 @@ public class RuntimeEditableDataManager : MonoBehaviour
             public string mTypeName;
 
         }
-        public ArraySerializeWrapper<SetStatCommand> mStatSettingInfo = new ArraySerializeWrapper<SetStatCommand>();
+        public FileIOHelpers.ArraySerializeWrapper<SetStatCommand> mStatSettingInfo = new FileIOHelpers.ArraySerializeWrapper<SetStatCommand>();
         public string Test = "Testing";
         public SetStatCommand mCommand = new SetStatCommand();
-        public ArraySerializeWrapper<StatEditPackage> mAllStatEdits = new ArraySerializeWrapper<StatEditPackage>();
+        public FileIOHelpers.ArraySerializeWrapper<StatEditPackage> mAllStatEdits = new FileIOHelpers.ArraySerializeWrapper<StatEditPackage>();
 
 
         // Public interface
@@ -252,28 +251,6 @@ public class RuntimeEditableDataManager : MonoBehaviour
 
 }
 
-
-public class FileIOHandler
-{
-    public static T[] LoadFromJson<T>(string json)
-    {
-        ArraySerializeWrapper<T> wrapper = JsonUtility.FromJson<ArraySerializeWrapper<T>>(json);
-        return wrapper.mItems;
-    }
-
-    public static string ToJson<T>(T[] array, bool prettyPrint = false)
-    {
-        ArraySerializeWrapper<T> wrapper = new ArraySerializeWrapper<T>();
-        wrapper.mItems = array;
-        return JsonUtility.ToJson(wrapper, prettyPrint);
-    }
-
-    [System.Serializable]
-    public class ArraySerializeWrapper<T>
-    {
-        public T[] mItems;
-    }
-}
 
 public interface ICommand_
 {

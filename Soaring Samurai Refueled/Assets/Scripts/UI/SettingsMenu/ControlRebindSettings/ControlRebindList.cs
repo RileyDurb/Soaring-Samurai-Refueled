@@ -192,43 +192,51 @@ public class ControlRebindList : MonoBehaviour
 
     public void SaveInputBindings(int playerIndex)
     {
-        string currBindingOverridesJSON = mCurrMapToShow.SaveBindingOverridesAsJson();
+        //string currBindingOverridesJSON = mCurrMapToShow.SaveBindingOverridesAsJson();
 
-        string saveFilepath = Application.persistentDataPath + "/Settings";
+        //string saveFilepath = Application.persistentDataPath + "/Settings";
 
-        // Make a telemetry directory if it doesn't already exist
-        if (Directory.Exists(saveFilepath) == false)
-        {
-            Directory.CreateDirectory(saveFilepath);
-        }
+        //// Make a telemetry directory if it doesn't already exist
+        //if (Directory.Exists(saveFilepath) == false)
+        //{
+        //    Directory.CreateDirectory(saveFilepath);
+        //}
 
-        saveFilepath += "/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
-        StreamWriter writer = new StreamWriter(saveFilepath, false);
+        //saveFilepath += "/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        //StreamWriter writer = new StreamWriter(saveFilepath, false);
 
-        writer.WriteLine(currBindingOverridesJSON);
-        writer.Close();
+        //writer.WriteLine(currBindingOverridesJSON);
+        //writer.Close();
+        
+        InputBindingsManager inputBindingsMan = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
+
+        inputBindingsMan.SaveInputBindings(playerIndex, mCurrMapToShow);
 
     }
 
 
     public void LoadInputBindings(int playerIndex)
     {
-        string filepath = Application.persistentDataPath + "/Settings/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
-        if (File.Exists(filepath) == false)
-        {
-            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} do not exist");
-            return;
-        }
+        //string filepath = Application.persistentDataPath + "/Settings/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        //if (File.Exists(filepath) == false)
+        //{
+        //    print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} do not exist");
+        //    return;
+        //}
 
-        string readBindingOverridesJSON = File.ReadAllText(filepath);
+        //string readBindingOverridesJSON = File.ReadAllText(filepath);
 
-        if (readBindingOverridesJSON == "\r\n")
-        {
-            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} exist, but contain no remaps");
-            return;
-        }
+        //if (readBindingOverridesJSON == "\r\n")
+        //{
+        //    print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} exist, but contain no remaps");
+        //    return;
+        //}
 
-        mCurrMapToShow.LoadBindingOverridesFromJson(readBindingOverridesJSON);
+        //mCurrMapToShow.LoadBindingOverridesFromJson(readBindingOverridesJSON);
+
+        InputBindingsManager inputBindingsMan = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
+
+        inputBindingsMan.LoadInputBindings(playerIndex, mCurrMapToShow);
 
         RefreshAllControlDisplays();
     }
