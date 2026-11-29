@@ -60,7 +60,7 @@ public class DebugMenuFunctions : MonoBehaviour
 
 
         // Get stage data
-        mStageDataManagerObject = FindAnyObjectByType<StageDataManager>();
+        mStageDataManagerObject = PersistentScopeManagers.Instance.GetComponent<StageDataManager>();
 
         StageSelectDropdown.ClearOptions();
         List<StageDataManager.StageInfo> stages = mStageDataManagerObject.GetAvailableStages();

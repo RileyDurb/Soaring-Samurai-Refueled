@@ -180,7 +180,7 @@ public class MenuManager : MonoBehaviour
         }
 
         // Adds new UI item to the layer
-        mMenuLayers[(int)layer].mLayerItems.Push(newUIObject);
+     mMenuLayers[(int)layer].mLayerItems.Push(newUIObject);
 
         InteractableMenuPage interactionInfo = newUIObject.GetComponent<InteractableMenuPage>();
         if (interactionInfo == null)

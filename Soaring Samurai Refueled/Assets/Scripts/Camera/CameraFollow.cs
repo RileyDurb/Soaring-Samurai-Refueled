@@ -98,7 +98,7 @@ public class CameraFollow : MonoBehaviour
         mBoundsManager = stageManager.GetComponent<BehaviourMovementBounds>();
 
         // Save stage stats and bind to recieving stage stat updates
-        StageDataManager stageDataMan = stageManager.GetComponent<StageDataManager>();
+        StageDataManager stageDataMan = PersistentScopeManagers.Instance.GetComponent<StageDataManager>();
         mStageStats = stageDataMan.mStageStats;
         stageDataMan.mOnStageChanged += RecieveNewStageStats;
 

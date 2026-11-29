@@ -1519,6 +1519,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: b5ae334b12663bf4d9fc5492219bf317, type: 2}
     - target: {fileID: 1699032418457062185, guid: 568b6e7d372d51742ab49abf6b7a4369, type: 3}
+      propertyPath: mAvailableStageList
+      value: 
+      objectReference: {fileID: 11400000, guid: 436feb738260b174cb0b97a96e12288c, type: 2}
+    - target: {fileID: 1699032418457062185, guid: 568b6e7d372d51742ab49abf6b7a4369, type: 3}
       propertyPath: mAvailableStages.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -1586,7 +1590,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: StageManager
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1699032418457062185, guid: 568b6e7d372d51742ab49abf6b7a4369, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

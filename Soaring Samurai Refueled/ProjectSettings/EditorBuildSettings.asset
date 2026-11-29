@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestArena.unity
     guid: 1762721388353b545aa471c3317d17b1
+  - enabled: 1
+    path: Assets/Scenes/MatchSetupMenu.unity
+    guid: 18d20e47e4d7ec54cb9cea2950888534
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: e8d2d475f67b699429f8031212203d98, type: 2}
   m_UseUCBPForAssetBundles: 0

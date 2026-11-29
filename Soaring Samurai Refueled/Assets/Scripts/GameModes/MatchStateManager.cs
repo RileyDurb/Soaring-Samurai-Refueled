@@ -108,7 +108,9 @@ public class MatchStateManager : MonoBehaviour
     {
         mPlayers.Clear(); // Don't need to clear list if scence is always reloading, so can remove this if we only reload, but otherwise, want to clear the list and readd all players
 
-        mStageDataManagerRef = FindAnyObjectByType<StageDataManager>(); // get and save stage data manager object
+        mStageDataManagerRef = PersistentScopeManagers.Instance.GetComponent<StageDataManager>(); // get and save stage data manager object
+
+        mStageDataManagerRef.SetStage(PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetSelectedStageName()); // Sets stage from the currently selected stage
 
         // Makes a list of all current players
         PlayerCombatController[] players = FindObjectsByType<PlayerCombatController>(FindObjectsSortMode.None);

@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4210212995744204112}
   - component: {fileID: 6187847822576255418}
   - component: {fileID: -5018997110280590064}
+  - component: {fileID: 5680356471581898317}
+  - component: {fileID: 7910575042459698223}
   m_Layer: 0
   m_Name: PersistentScopeManagersHolder
   m_TagString: Untagged
@@ -211,3 +213,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mSettings: {fileID: 11400000, guid: 0baef752be714f149a1f061d29c786a3, type: 2}
+--- !u!114 &5680356471581898317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3082376905084446065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36bcff5c3c3faf74ea0c7dfeb5878a94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SelectedStageName: 
+--- !u!114 &7910575042459698223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3082376905084446065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 412d05613be3d6144a242dc19480adcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mStageStats: {fileID: 11400000, guid: b5ae334b12663bf4d9fc5492219bf317, type: 2}
+  mAvailableStageList: {fileID: 11400000, guid: 436feb738260b174cb0b97a96e12288c, type: 2}

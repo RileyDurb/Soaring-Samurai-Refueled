@@ -9,7 +9,16 @@ public class StageDataManager : MonoBehaviour
     [System.Serializable]
     public class StageInfo
     {
+        public enum StageSizeType
+        {
+            TightSqueeze,
+            Small,
+            Medium,
+            Large,
+            Massive
+        }
         public string Name;
+        public StageSizeType SizeType;
         public StageStats StatsObject;
     }
 
@@ -17,21 +26,21 @@ public class StageDataManager : MonoBehaviour
     [SerializeField] public StageStats mStageStats;
 
 
-    [SerializeField] private List<StageInfo> mAvailableStages = new List<StageInfo>();
+    [SerializeField] private AvailableStageGroup mAvailableStageList;
 
     public Action<StageInfo> mOnStageChanged;
 
 
     public List<StageInfo> GetAvailableStages()
     {
-        return mAvailableStages;
+        return mAvailableStageList.mAvailableStages;
     }
 
     // Tries to set stage to stage with matching name, and returns whether the set was successful
     public bool SetStage(string newStageName)
     {
   
-        StageInfo targetStage = mAvailableStages.Find((StageInfo currStage) => { return currStage.Name == newStageName; });
+        StageInfo targetStage = mAvailableStageList.mAvailableStages.Find((StageInfo currStage) => { return currStage.Name == newStageName; });
         if (targetStage == null)
         {
             print("StageDataManager:SetStage: Stage of name " + newStageName + " could be found.");
@@ -46,5 +55,18 @@ public class StageDataManager : MonoBehaviour
         }
 
         return true; // Stage exists and was set, return success
+    }
+
+    public StageInfo GetStageInfo(string stageName)
+    {
+        StageInfo foundInfo = mAvailableStageList.mAvailableStages.Find((StageInfo currStageInfo) => { return currStageInfo.Name == stageName; });
+
+        if (foundInfo == null)
+        {
+            print($"StageDataManager:GetStageInfo: No stage could be found for name {stageName}");
+            return null;
+        }
+
+        return foundInfo;
     }
 }

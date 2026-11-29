@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26c08be6606e886428d43116da82a229, type: 3}
+  m_Name: PvPStages
+  m_EditorClassIdentifier: 
+  mAvailableStages:
+  - Name: Port City
+    SizeType: 4
+    StatsObject: {fileID: 11400000, guid: b5ae334b12663bf4d9fc5492219bf317, type: 2}
+  - Name: Busy Mausoleum
+    SizeType: 2
+    StatsObject: {fileID: 11400000, guid: 5c374d603446ca74e938eade9b105da0, type: 2}
+  - Name: Serene Mountain
+    SizeType: 1
+    StatsObject: {fileID: 11400000, guid: d70f39fc99a4f964f8a77dfc327efd6d, type: 2}

@@ -11,7 +11,7 @@ public class MainMenuButtonFunctions : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("TestArena");
+        SceneManager.LoadScene("MatchSetupMenu");
     }
 
     public void OpenSettingsMenu()

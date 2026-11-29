@@ -27,12 +27,11 @@ public class StageBackgroundManager : MonoBehaviour
 
     float mCurrBackgroundScale = -1.0f;
 
-
     // /////////////////////////////////////////////////////////////////
     // Start is called before the first frame update
     void Start()
     {
-        mStats = GetComponent<StageDataManager>().mStageStats;
+        mStats = PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mStageStats;
         if (mBackgroundImageObject != null)
         {
             mBackgroundSpriteComp = mBackgroundImageObject.GetComponent<SpriteRenderer>();
@@ -41,7 +40,7 @@ public class StageBackgroundManager : MonoBehaviour
             mCurrBackgroundScale = mStats.BackgroundImageScale;
         }
 
-        GetComponent<StageDataManager>().mOnStageChanged += UpdateInfoFromStageChange;
+        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mOnStageChanged += UpdateInfoFromStageChange;
         //Vector3 centerPanoramaTexturePos = panoramaTextureObjects[panoramaTextureObjects.Count / 2].transform.position;
 
         //// T
