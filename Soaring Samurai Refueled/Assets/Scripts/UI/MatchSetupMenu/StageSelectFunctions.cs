@@ -13,6 +13,7 @@ public class StageSelectFunctions : MonoBehaviour
     [SerializeField] TextMeshProUGUI SelectedStageSizeText;
     [SerializeField] Image SelectedStageImage;
     [SerializeField] SelectableLevelThumbnail InitiallySelectedStageThumbnail;
+    [SerializeField] GameObject CharacterSelectMenuPrefab;
 
 
     // Start is called before the first frame update
@@ -32,6 +33,11 @@ public class StageSelectFunctions : MonoBehaviour
     public void StartMatch()
     {
         SceneManager.LoadScene(PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetMatchSceneName());
+    }
+
+    public void OpenPlayerSelect()
+    {
+        LevelScopeManagers.Instance.GetComponent<MenuManager>().PushPauseMenu(CharacterSelectMenuPrefab);
     }
     public void GoBack()
     {

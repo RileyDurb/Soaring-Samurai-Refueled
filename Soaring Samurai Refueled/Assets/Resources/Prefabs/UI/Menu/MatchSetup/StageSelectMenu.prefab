@@ -27,8 +27,8 @@ RectTransform:
   m_GameObject: {fileID: 2668050279277143823}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.266824, y: 2.266824, z: 2.266824}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4136851108789301185}
   - {fileID: 859886868357054933}
@@ -42,7 +42,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1364019819053965192
 MonoBehaviour:
@@ -73,6 +73,7 @@ MonoBehaviour:
   SelectedStageSizeText: {fileID: 4625657121687769443}
   SelectedStageImage: {fileID: 8915559144349552178}
   InitiallySelectedStageThumbnail: {fileID: 4006587012317160378}
+  CharacterSelectMenuPrefab: {fileID: 2205227687746342088, guid: d3cdf9bd9e803114990b5de0ed3f6218, type: 3}
 --- !u!1 &2844015948119152491
 GameObject:
   m_ObjectHideFlags: 0
@@ -1359,7 +1360,7 @@ PrefabInstance:
       objectReference: {fileID: 7894831611898897797}
     - target: {fileID: 1194482983700955378, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: StartMatch
+      value: OpenPlayerSelect
       objectReference: {fileID: 0}
     - target: {fileID: 1194482983700955378, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1367,7 +1368,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273312813705912340, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_Name
-      value: Small_RegularButtonStart
+      value: Character Select Button
       objectReference: {fileID: 0}
     - target: {fileID: 3414548435830504535, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_Pivot.x
@@ -1451,7 +1452,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3945053565191607280, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_text
-      value: Start Match
+      value: Player Select
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
