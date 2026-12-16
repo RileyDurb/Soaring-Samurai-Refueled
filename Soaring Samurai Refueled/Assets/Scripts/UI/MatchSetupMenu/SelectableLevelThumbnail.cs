@@ -63,6 +63,8 @@ public class SelectableLevelThumbnail : MonoBehaviour, ISelectHandler, IPointerE
         selectTrigger.callback.AddListener((BaseEventData eventData) => { SelectRepresentedLevel(); });
 
         buttonEventTrigger.triggers.Add(selectTrigger);
+
+        SelectionButton.onClick.AddListener(SelectRepresentedLevel);
     }
 
     // Update is called once per frame

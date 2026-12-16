@@ -404,6 +404,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StageSelectMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 2668050279277143823, guid: 23904b87fa1dd1e438c67331f4363a5b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

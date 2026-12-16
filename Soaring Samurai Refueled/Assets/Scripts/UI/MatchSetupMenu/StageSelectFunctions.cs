@@ -43,7 +43,7 @@ public class StageSelectFunctions : MonoBehaviour
         // Set up selected stage info
         SelectedStageTitle.text = stageStats.Name;
         SelectedStageImage.sprite = stageStats.StatsObject.BackgroundImage;
-        string sizeTypeName = stageStats.SizeType.DisplayName();
+        string sizeTypeName = stageStats.SizeType.ToString();
         SelectedStageSizeText.text = $"Stage Size: {sizeTypeName}";
 
 
