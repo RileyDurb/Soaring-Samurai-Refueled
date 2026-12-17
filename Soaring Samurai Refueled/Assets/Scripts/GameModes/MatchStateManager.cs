@@ -120,7 +120,6 @@ public class MatchStateManager : MonoBehaviour
             player.SetPlayerIndex(i, false); // Set player index, defaulting to making the player non player controlled until posessed by an input manager
 
             mPlayers.Add(player);
-
             i++;
         }
 
@@ -130,6 +129,11 @@ public class MatchStateManager : MonoBehaviour
 
         // Subscribe bgm playing to on init match
         OnInitMatch += PlayMatchStartSoundtrack;
+
+        // Subscribe character color setup and any other selections made to be applied on init matcn
+        OnInitMatch += ApplyAllCharacterSetups;
+
+
 
         // Subscribe to input mapping changing
         InputBindingsManager inputBindingsMan = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
@@ -142,8 +146,7 @@ public class MatchStateManager : MonoBehaviour
 
 
 
-
-        RestartMatch();
+        StartCoroutine(RestartMatchNextFrame());
     }
 
     // Update is called once per frame
@@ -256,7 +259,7 @@ public class MatchStateManager : MonoBehaviour
 
     }
 
-    // Helper functions
+    // Private Helper functions /////////////////////////////////////////////////////////////////////
     void RestartRound()
     {
         int numPlayers = mPlayers.Count;
@@ -264,9 +267,13 @@ public class MatchStateManager : MonoBehaviour
 
         float playerOffsetAngle = 360.0f / numPlayers;
 
+        // Get the player list sorted by the start order that was selected, and put players in fixed positions based on the order (position 0 is leftmost, ect.)
+        List<PlayerCombatController> startPositionSortedPlayers = new List<PlayerCombatController>();
+        GetRoundPositionSortedPlayerList(ref startPositionSortedPlayers);
+
         for (int i = 0; i < numPlayers; i++)
         {
-            PlayerCombatController currPlayer = mPlayers[i];
+            PlayerCombatController currPlayer = startPositionSortedPlayers[i];
 
             if (mCurrRoundNumber == 0) // If on the first round
             {
@@ -300,7 +307,7 @@ public class MatchStateManager : MonoBehaviour
             currPlayer.GetComponent<StateManagerPlayer>().EnterState(PlayerStates.Ready);
 
             // Save start position for purposes such as the cinematics knowing where to end the player at
-            mCurrRoundStartPositions[i] = currPlayer.GetComponent<Rigidbody2D>().position;
+            mCurrRoundStartPositions[currPlayer.PlayerIndex] = currPlayer.GetComponent<Rigidbody2D>().position;
 
             // Do other restarting stuff as needed
 
@@ -695,6 +702,75 @@ public class MatchStateManager : MonoBehaviour
         mInSuddenDeath = true;
     }
 
+    void GetRoundPositionSortedPlayerList(ref List<PlayerCombatController> roundStartOrderPlayers)
+    {
+        // resize list to be able to insert at any point
+        for (int i = 0; i < mPlayers.Count; i++)
+        {
+            roundStartOrderPlayers.Add(null);
+        }
+        
+        HashSet<int> includedPlayerIndicies = new HashSet<int>();
+
+        List<int> playerStartOrder = PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetPlayerSpawnOrder();
+
+        // If no order has been selected (like if the match scene is directly started in the editor) just use default order
+        if (playerStartOrder.Count == 0)
+        {
+            roundStartOrderPlayers = mPlayers;
+            return;
+        }
+
+        // Make a list of the players sorted by the start position order that was selected
+        for (int i = 0; i < playerStartOrder.Count; i++)
+        {
+            // Skip negative indicies, which are cpus that get added after all assigned players
+            if (playerStartOrder[i] < 0)
+            {
+                continue;
+            }
+
+            roundStartOrderPlayers[i] = mPlayers[playerStartOrder[i]];
+
+            includedPlayerIndicies.Add(playerStartOrder[i]);
+        }
+
+        // Add any other players  (likely just CPUs) that weren't in the start order to the end
+        for (int i = 0; i < mPlayers.Count; i++)
+        {
+            // Skip any already added players
+            if (includedPlayerIndicies.Contains(i))
+            {
+                continue;
+            }
+
+            // Find the first empty spot in the order
+            for (int j = 0; j < roundStartOrderPlayers.Count; j++)
+            {
+                if (roundStartOrderPlayers[j] == null)
+                {
+                    roundStartOrderPlayers[j] = mPlayers[i]; // Add this player
+                    break;
+                }
+
+                if (j + 1 == roundStartOrderPlayers.Count)
+                {
+                    print($"MatchStateManager:GetRoundStartOrderPlayers: player at index {i} could not be placed in round start order");
+                }
+            }
+        }
+    }
+
+
+    void ApplyPlayerCharacterSetup(int playerIndex)
+    {
+        MatchSetupSelectionInfo setupInfo = PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>();
+        if (setupInfo.HasSelectedCharacterForPlayer(playerIndex))
+        {
+            CharacterDataManager.Characters characterToUse = setupInfo.GetSelectedCharacterForPlayer(playerIndex);
+            mPlayers[playerIndex].SetCharacterVisuals(characterToUse);
+        }
+    }
     // Event subscriptions //////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public void HandlePlayerDefeated(int playerID)
     {
@@ -726,6 +802,14 @@ public class MatchStateManager : MonoBehaviour
         audioMan.StopEvent(MatchStats.MainMatchBGM); // Stop the bgm so it can restart
         audioMan.PlayEvent(MatchStats.MainMatchBGM);
 
+    }
+    
+    void ApplyAllCharacterSetups()
+    {
+        for (int i = 0; i < mPlayers.Count; i++)
+        {
+            ApplyPlayerCharacterSetup(i);
+        }
     }
 
     void UpdateCPUActivityOnPlayerJoin(int newPlayerIndex)
@@ -765,7 +849,16 @@ public class MatchStateManager : MonoBehaviour
 
         targetPlayerInput.SwitchCurrentActionMap(mappingName);
     }
+
+    
     // Public interface /////////////////////////////////////////////////////////////////////////////////
+
+    public IEnumerator RestartMatchNextFrame()
+    {
+        yield return new WaitForNextFrameUnit();
+
+        RestartMatch();
+    }
     public void RestartMatch()
     {
         mActionList.Clear();

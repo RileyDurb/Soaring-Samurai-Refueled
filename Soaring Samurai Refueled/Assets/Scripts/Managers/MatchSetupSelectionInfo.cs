@@ -4,11 +4,19 @@ using UnityEngine;
 
 public class MatchSetupSelectionInfo: MonoBehaviour
 {
+    class PlayerCharacterSetupPackage
+    {
+        public CharacterDataManager.Characters SelectedCharacterColor;
+        public bool HasSelectedCharacter = false;
+    }
+
     string mSelectedStageName;
     [SerializeField] string mMatchSceneName = "TestArena";
     [SerializeField] string mSceneBeforeStageSelect = "MainMenu";
 
     List<int> mPlayerSpawnOrder = new List<int>();
+
+    Dictionary<int, PlayerCharacterSetupPackage> mPlayerCharacterSetups = new Dictionary<int, PlayerCharacterSetupPackage>();
     public void SetNextStageName(string stageToSelect)
     {
         mSelectedStageName = stageToSelect;
@@ -43,5 +51,40 @@ public class MatchSetupSelectionInfo: MonoBehaviour
     public List<int> GetPlayerSpawnOrder()
     {
         return mPlayerSpawnOrder;
+    }
+
+    public void SetCharacterForPlayer(int playerIndex, CharacterDataManager.Characters selectedCharacter)
+    {
+
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false)
+        {
+            mPlayerCharacterSetups.Add(playerIndex, new PlayerCharacterSetupPackage());
+        }
+
+        PlayerCharacterSetupPackage setupPackage = mPlayerCharacterSetups[playerIndex];
+        setupPackage.HasSelectedCharacter = true;
+        setupPackage.SelectedCharacterColor = selectedCharacter;
+    }
+
+    public CharacterDataManager.Characters GetSelectedCharacterForPlayer(int playerIndex)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false)
+        {
+            mPlayerCharacterSetups.Add(playerIndex, new PlayerCharacterSetupPackage());
+        }
+
+        return mPlayerCharacterSetups[playerIndex].SelectedCharacterColor;
+    }
+
+    public bool HasSelectedCharacterForPlayer(int playerIndex)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false || mPlayerCharacterSetups[playerIndex].HasSelectedCharacter == false)
+        {
+            return false;
+        }
+        else 
+        {
+            return true;
+        }
     }
 }

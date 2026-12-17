@@ -12,6 +12,7 @@ public class PlayerSelectController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
         // For each player slot
         for (int i = 0; i < PlayerSelectSlots.Count; i++)
         {
@@ -22,6 +23,8 @@ public class PlayerSelectController : MonoBehaviour
 
             // Give the slot it's index and trigger any other needed initialization
             currSlot.InitializePlayerSlot(i);
+
+            //currSlot.FindColorOptions();
         }
     }
 
@@ -30,6 +33,14 @@ public class PlayerSelectController : MonoBehaviour
     {
         
     }
+
+
+    public void StartMatch()
+    {
+        SceneManager.LoadScene(PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetMatchSceneName());
+    }
+
+    // Event subscriptions
 
     public void RecievePlayerSelect(int playerIndex, int positionInSpawnOrder)
     {
@@ -43,30 +54,34 @@ public class PlayerSelectController : MonoBehaviour
             }
 
             PlayerSelectSlot currSlot = PlayerSelectSlots[i];
-            
+
             if (currSlot.OccupyingPlayerIndex == playerIndex)
             {
                 currSlot.SetToCPU();
-            }
-            // Subscribe to recieve when the slot is selected by a player
-            currSlot.RecieveNewPlayerSelect += RecievePlayerSelect;
+                currSlot.ClearColorOptions();
+                currSlot.RecieveColorSelect -= RecieveColorChange;
 
-            // Give the slot it's index and trigger any other needed initialization
-            currSlot.InitializePlayerSlot(i);
+                // Save that this position is now a cpu
+                PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetPlayerSpawnOrder(-1, i);
+            }
 
         }
 
         // Save player spawn order to be carried into the match
         PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetPlayerSpawnOrder(playerIndex, positionInSpawnOrder);
 
+        PlayerSelectSlot selectedSlot = PlayerSelectSlots[positionInSpawnOrder];
         // Set up player slot based on the selected player
-        PlayerSelectSlots[positionInSpawnOrder].SetPlayerName($"Player {playerIndex + 1}");
+        selectedSlot.SetPlayerName($"Player {playerIndex + 1}");
+
+        selectedSlot.RecieveColorSelect += RecieveColorChange;
+
 
         // TODO: grab default player profile
     }
 
-    public void StartMatch()
+    public void RecieveColorChange(int playerIndex, CharacterDataManager.Characters newColor)
     {
-        SceneManager.LoadScene(PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetMatchSceneName());
+        PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetCharacterForPlayer(playerIndex, newColor);
     }
 }

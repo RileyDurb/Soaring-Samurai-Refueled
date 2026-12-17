@@ -758,15 +758,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Color.b
-      value: 0.056924086
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Color.g
-      value: 0.056924086
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Color.r
-      value: 0.7735849
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3077858415999967018, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Layer
@@ -864,7 +864,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6429869275612514773, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 6429869275612514773, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -997,7 +997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414548435830504535, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -201
+      value: -210
       objectReference: {fileID: 0}
     - target: {fileID: 3414548435830504535, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1115,7 +1115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414548435830504535, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -201
+      value: -210
       objectReference: {fileID: 0}
     - target: {fileID: 3414548435830504535, guid: 05999ae5f7c34a84c9381d610b39887e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1151,6 +1151,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8866346312442462623}
     m_Modifications:
+    - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1107791643502788931, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3077858415999967018, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -1241,7 +1253,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6429869275612514773, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 6429869275612514773, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

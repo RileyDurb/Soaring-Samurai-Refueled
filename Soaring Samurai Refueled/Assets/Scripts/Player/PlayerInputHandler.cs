@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -22,6 +24,9 @@ public class PlayerInputHandler : MonoBehaviour
 
         // Looks for an unassigned player object
         PlayerCombatController[] controllerList = FindObjectsByType<PlayerCombatController>(FindObjectsSortMode.None);
+
+        ////int desiredPlayerIndex = input.playerIndex
+        //PlayerCombatController desiredIndexController = controllerList.FirstOrDefault((PlayerCombatController currController)=> { return currController.PlayerIndex ==})
         foreach (PlayerCombatController controller in controllerList)
         {
             if (controller.PlayerIndex == input.playerIndex) // If unassigned player found

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,9 +10,11 @@ public class PlayerSelectSlot : MonoBehaviour
 {
     public Button SlotSelectButton;
     public TextMeshProUGUI PlayerNameText;
+    public ToggleBar ColorToggle;
 
     // Event with 1st param being the player index, and the 2nd param being the spawn order of the slot they selected
     public Action<int, int > RecieveNewPlayerSelect;
+    public Action<int, CharacterDataManager.Characters> RecieveColorSelect;
 
     // private variables
     private int mPlayerSpawnOrderSlot = -1;
@@ -33,6 +36,9 @@ public class PlayerSelectSlot : MonoBehaviour
     void Start()
     {
         SlotSelectButton.onClick.AddListener(() => RecievePlayerSelect(0));
+
+        ColorToggle.OnValueChange += RecieveColorSelectFromToggleBar;
+
     }
 
     // Update is called once per frame
@@ -46,6 +52,28 @@ public class PlayerSelectSlot : MonoBehaviour
         mPlayerSpawnOrderSlot = spawnOrderIndexToRepresent;
     }
 
+    public void FindColorOptions()
+    {
+        List<string> characterColorOptions = Enum.GetNames(typeof(CharacterDataManager.Characters)).ToList();
+
+        ColorToggle.InitializeWithItems(characterColorOptions, 0);
+    }
+
+    public void ClearColorOptions()
+    {
+        List<string> blankColorList = new List<string>(){
+            "Empty Color"
+        };
+
+        ColorToggle.InitializeWithItems(blankColorList, 0);
+    }
+
+    public void SetCurrentCharacterColor(CharacterDataManager.Characters colorToUse)
+    {
+        int indexOfDesiredColor = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetIndexOfCharacter(colorToUse);
+
+        ColorToggle.SetSelectedItemWithoutNotify(indexOfDesiredColor);
+    }
 
     public void SetToCPU()
     {
@@ -63,8 +91,22 @@ public class PlayerSelectSlot : MonoBehaviour
 
         mOccupyingPlayerIndex = selectingPlayerIndex;
 
+        FindColorOptions(); // Set list of color options (will pry refactor to grab the specific player's unlocked colors, or something like that, later)
+
         // Tell the subscribed controller that this slot has been selected, for the given player
         RecieveNewPlayerSelect?.Invoke(mOccupyingPlayerIndex, mPlayerSpawnOrderSlot);
+    }
+
+    public void RecieveColorSelectFromToggleBar(int selectedColorIndex, ToggleBar barUsed)
+    {
+        // Right now, just throw out cpu color selections
+        if (selectedColorIndex < 0)
+        {
+            return;
+        }
+
+        CharacterDataManager.Characters characterToSet = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetCharacterByIndex(selectedColorIndex);
+        RecieveColorSelect?.Invoke(mOccupyingPlayerIndex, characterToSet);
     }
 
 }

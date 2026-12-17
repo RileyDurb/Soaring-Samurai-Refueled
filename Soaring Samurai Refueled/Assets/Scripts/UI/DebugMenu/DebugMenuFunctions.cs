@@ -123,6 +123,9 @@ public class DebugMenuFunctions : MonoBehaviour
             return;
         }
 
+        // Save this as the newly selected character color for when the match restarts
+        PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetCharacterForPlayer(mSelectedPlayerIndex, characterToBe);
+
         targetPlayer.SetCharacterVisuals(characterToBe);
     }
 
