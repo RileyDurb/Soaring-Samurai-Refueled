@@ -77,6 +77,8 @@ public class MatchStateManager : MonoBehaviour
     Dictionary<int, int> mCurrRoundWins = new Dictionary<int, int>(); // Number of round wins for the current match, keyed by which player won them
     Dictionary<int, int> mTotalRoundWins = new Dictionary<int, int>(); // Number of total round wins for all consecutive matches played in this matchup, keyed by which player won them
 
+    // Fade transition variables
+    [SerializeField] GameObject mFadeObjectPrefab;
     int mCurrRoundNumber = 0;
 
     bool mTimerPaused = false;
@@ -145,6 +147,7 @@ public class MatchStateManager : MonoBehaviour
         OnPlayerJoined += UpdateCPUActivityOnPlayerJoin;
 
 
+        StartFade();
 
         StartCoroutine(RestartMatchNextFrame());
     }
@@ -385,7 +388,7 @@ public class MatchStateManager : MonoBehaviour
 
     void EndPreRoundCinematicsAndStartPreRound()
     {
-        // Block all movement and combat input
+        // Unblock all movement and combat input
         LevelScopeManagers.Instance.GetComponent<InputBlockingManager>().UnblockInputType(InputBlockingManager.InputType.CombatAction);
         LevelScopeManagers.Instance.GetComponent<InputBlockingManager>().UnblockInputType(InputBlockingManager.InputType.MovementAction);
 
@@ -771,6 +774,11 @@ public class MatchStateManager : MonoBehaviour
             mPlayers[playerIndex].SetCharacterVisuals(characterToUse);
         }
     }
+
+    public void StartFade()
+    {
+        LevelScopeManagers.Instance.GetComponent<MenuManager>().PushPopup(mFadeObjectPrefab);
+    }
     // Event subscriptions //////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public void HandlePlayerDefeated(int playerID)
     {
@@ -854,13 +862,18 @@ public class MatchStateManager : MonoBehaviour
     // Public interface /////////////////////////////////////////////////////////////////////////////////
 
     public IEnumerator RestartMatchNextFrame()
-    {
+    { 
         yield return new WaitForNextFrameUnit();
 
-        RestartMatch();
+        RestartMatch(false);
     }
-    public void RestartMatch()
+    public void RestartMatch(bool applyFade = true)
     {
+        if (applyFade)
+        {
+            StartFade();
+        }
+
         mActionList.Clear();
 
         InitMatch();

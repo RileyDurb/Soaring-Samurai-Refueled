@@ -96,6 +96,7 @@ MonoBehaviour:
   mTempSharedClashParticlesPrefab: {fileID: 0}
   mClashSFXEvent: 7
   mRoundTimerPrefab: {fileID: 689383211063943229, guid: fa0468b1d4cf9de46bef43e35d1276c2, type: 3}
+  mFadeObjectPrefab: {fileID: 2572916430516343628, guid: c42e19bbb3e2cc0498650b9f48b358b4, type: 3}
 --- !u!114 &6965499727050373144
 MonoBehaviour:
   m_ObjectHideFlags: 0

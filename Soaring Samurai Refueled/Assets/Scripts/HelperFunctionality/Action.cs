@@ -570,7 +570,7 @@ class Action_FadeCanvasObject : Action_
     float mEndAlpha = 0.0f;
     bool mAlphaInitted = false;
 
-    public Action_FadeCanvasObject(GameObject parent, float endAlpha, float duration, float delay = 0.0f, EasingTypes easingType = EasingTypes.None, bool looping = false)
+    public Action_FadeCanvasObject(GameObject parent, float endAlpha, float duration, float delay = 0.0f, EasingTypes easingType = EasingTypes.None, bool looping = false, AnimationCurve easingCurve = null)
     {
         mParentObj = parent;
 
@@ -582,6 +582,8 @@ class Action_FadeCanvasObject : Action_
         mEasingType = easingType;
 
         mLooping = looping;
+
+        mCustomEasingCurve = easingCurve;
     }
 
     public override bool Update(float dt)
