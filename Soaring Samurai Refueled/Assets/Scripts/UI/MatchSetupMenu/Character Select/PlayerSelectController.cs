@@ -24,7 +24,7 @@ public class PlayerSelectController : MonoBehaviour
             // Give the slot it's index and trigger any other needed initialization
             currSlot.InitializePlayerSlot(i);
 
-            //currSlot.FindColorOptions();
+            currSlot.ClearColorOptions();
         }
     }
 

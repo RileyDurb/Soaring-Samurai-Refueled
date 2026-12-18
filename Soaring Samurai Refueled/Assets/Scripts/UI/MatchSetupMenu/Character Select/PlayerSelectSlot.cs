@@ -11,6 +11,7 @@ public class PlayerSelectSlot : MonoBehaviour
     public Button SlotSelectButton;
     public TextMeshProUGUI PlayerNameText;
     public ToggleBar ColorToggle;
+    public Image PlayerImage;
 
     // Event with 1st param being the player index, and the 2nd param being the spawn order of the slot they selected
     public Action<int, int > RecieveNewPlayerSelect;
@@ -22,6 +23,7 @@ public class PlayerSelectSlot : MonoBehaviour
     private int mOccupyingPlayerIndex = -1;
 
     [SerializeField] private string PlayerNamePrefix = "Combatant: ";
+    [SerializeField] private Color EmptyColor = Color.black;
 
     // Getters and setters
     public void SetPlayerName(string playerName)
@@ -56,7 +58,11 @@ public class PlayerSelectSlot : MonoBehaviour
     {
         List<string> characterColorOptions = Enum.GetNames(typeof(CharacterDataManager.Characters)).ToList();
 
-        ColorToggle.InitializeWithItems(characterColorOptions, 0);
+        int defaultCharacterIndex = 0;
+
+        ColorToggle.InitializeWithItems(characterColorOptions, defaultCharacterIndex);
+
+        SetDisplayedPlayerColor(true, PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetCharacterByIndex(defaultCharacterIndex));
     }
 
     public void ClearColorOptions()
@@ -66,13 +72,17 @@ public class PlayerSelectSlot : MonoBehaviour
         };
 
         ColorToggle.InitializeWithItems(blankColorList, 0);
+
+        SetDisplayedPlayerColor(false);
     }
 
-    public void SetCurrentCharacterColor(CharacterDataManager.Characters colorToUse)
+    public void SetCurrentCharacterColorWithoutNotify(CharacterDataManager.Characters colorToUse)
     {
         int indexOfDesiredColor = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetIndexOfCharacter(colorToUse);
 
-        ColorToggle.SetSelectedItemWithoutNotify(indexOfDesiredColor);
+        SetDisplayedPlayerColor(true, colorToUse); // Set the color on the player slot in the menu
+
+        ColorToggle.SetSelectedItemWithoutNotify(indexOfDesiredColor); // Set the color in the toggle text box
     }
 
     public void SetToCPU()
@@ -107,6 +117,30 @@ public class PlayerSelectSlot : MonoBehaviour
 
         CharacterDataManager.Characters characterToSet = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetCharacterByIndex(selectedColorIndex);
         RecieveColorSelect?.Invoke(mOccupyingPlayerIndex, characterToSet);
+
+        SetDisplayedPlayerColor(true, characterToSet); // Set image in player slot in menu
     }
 
+    // Private Helpers
+    void SetDisplayedPlayerColor(bool haveColorEnabled, CharacterDataManager.Characters colorToUse = CharacterDataManager.Characters.BluePlayer)
+    {
+        if (haveColorEnabled == false)
+        {
+            PlayerImage.color = EmptyColor; // Black out the character to show it as empty
+            PlayerImage.material = null; // Remove any material that was used before
+            //PlayerImage.SetMaterialDirty();
+
+
+
+            return;
+        }
+
+        CharacterVisuals.CharacterVisualData visualsForColor = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetCharactersData(colorToUse);
+        PlayerImage.color = Color.white; // Set color to white, for no overlaid color
+        //PlayerImage.
+        // Use the material from the character visuals to display the character color. TODO: Change this out for setting the material on an actual idling spawned player that shows in the menu
+        PlayerImage.material = visualsForColor.PlayerColorsMaterial;
+        //PlayerImage.SetMaterialDirty();
+
+    }
 }

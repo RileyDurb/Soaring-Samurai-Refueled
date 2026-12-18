@@ -173,7 +173,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 300}
+  m_SizeDelta: {x: 200, y: 240}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1197801428280915800
 CanvasRenderer:
@@ -285,7 +285,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 873270499952354777}
   - {fileID: 8236229549561693922}
@@ -322,7 +322,9 @@ MonoBehaviour:
   SlotSelectButton: {fileID: 7048785038415143600}
   PlayerNameText: {fileID: 3556790297984201760}
   ColorToggle: {fileID: 7627814451647837963}
+  PlayerImage: {fileID: 1107791643502788931}
   PlayerNamePrefix: 'Combatant: '
+  EmptyColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &7083080822504366933
 GameObject:
   m_ObjectHideFlags: 0
@@ -410,7 +412,7 @@ GameObject:
   - component: {fileID: 1508489364946689251}
   - component: {fileID: 1107791643502788931}
   m_Layer: 0
-  m_Name: Image
+  m_Name: Character Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -432,8 +434,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -42}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0, y: -36}
+  m_SizeDelta: {x: 70, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1508489364946689251
 CanvasRenderer:
@@ -507,7 +509,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 134.5}
+  m_AnchoredPosition: {x: 0, y: 80}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4809993639534939889
@@ -619,6 +621,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6429869275612514773}
     m_Modifications:
+    - target: {fileID: 1549713779873665606, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -130
+      objectReference: {fileID: 0}
+    - target: {fileID: 2193297597702512244, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 220
+      objectReference: {fileID: 0}
     - target: {fileID: 4850371883606319356, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
       propertyPath: m_Name
       value: ToggleBar
@@ -689,7 +699,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951147252109986690, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -174
+      value: -148
       objectReference: {fileID: 0}
     - target: {fileID: 4951147252109986690, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -702,6 +712,14 @@ PrefabInstance:
     - target: {fileID: 4951147252109986690, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6989239010458750978, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
+      propertyPath: m_text
+      value: Empty Color
+      objectReference: {fileID: 0}
+    - target: {fileID: 9132687466973574547, guid: 52b747d4547e79e498a0132c81bad583, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 130
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
