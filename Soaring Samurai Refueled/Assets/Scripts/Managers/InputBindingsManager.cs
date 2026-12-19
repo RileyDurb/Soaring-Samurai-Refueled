@@ -69,11 +69,11 @@ public class InputBindingsManager : MonoBehaviour
         return mCurrRebindingPlayerInput;
     }
 
-    public void SaveInputBindings(int playerIndex, InputActionMap mapToSaveFrom)
+    public void SaveInputBindings(string fileIdentifierName, InputActionMap mapToSaveFrom)
     {
         string currBindingOverridesJSON = mapToSaveFrom.SaveBindingOverridesAsJson();
 
-        string saveFilepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "/Settings";
+        string saveFilepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "PlayerSettings/InputBindings";
 
         // Make a telemetry directory if it doesn't already exist
         if (Directory.Exists(saveFilepath) == false)
@@ -81,7 +81,7 @@ public class InputBindingsManager : MonoBehaviour
             Directory.CreateDirectory(saveFilepath);
         }
 
-        saveFilepath += "/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        saveFilepath += $"/{mSettings.ControlFilenamePrefix}_{fileIdentifierName}.json";
         StreamWriter writer = new StreamWriter(saveFilepath, false);
 
         writer.WriteLine(currBindingOverridesJSON);
@@ -90,12 +90,14 @@ public class InputBindingsManager : MonoBehaviour
     }
 
 
-    public void LoadInputBindings(int playerIndex, InputActionMap mapToLoadOnto)
+    public void LoadInputBindings(string fileIdentifierName, InputActionMap mapToLoadOnto)
     {
-        string filepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "/Settings/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
+        string filepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + "PlayerSettings/InputBindings/";
+        filepath += $"{mSettings.ControlFilenamePrefix}_{fileIdentifierName}.json";
+
         if (File.Exists(filepath) == false)
         {
-            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} do not exist");
+            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {fileIdentifierName} do not exist");
             return;
         }
 
@@ -103,7 +105,7 @@ public class InputBindingsManager : MonoBehaviour
 
         if (readBindingOverridesJSON == "\r\n")
         {
-            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {playerIndex} exist, but contain no remaps");
+            print($"ControlRebindList:LoadInputBindings: Bindings for name Player {fileIdentifierName} exist, but contain no remaps");
             return;
         }
 

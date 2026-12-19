@@ -25,6 +25,8 @@ public class PlayerSelectController : MonoBehaviour
             currSlot.InitializePlayerSlot(i);
 
             currSlot.ClearColorOptions();
+
+            currSlot.ClearPlayerOptions();
         }
     }
 
@@ -60,6 +62,7 @@ public class PlayerSelectController : MonoBehaviour
                 currSlot.SetToCPU();
                 currSlot.ClearColorOptions();
                 currSlot.RecieveColorSelect -= RecieveColorChange;
+                currSlot.RecieveProfileSelect -= RecieveProfileSelect;
 
                 // Save that this position is now a cpu
                 PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetPlayerSpawnOrder(-1, i);
@@ -71,10 +74,14 @@ public class PlayerSelectController : MonoBehaviour
         PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetPlayerSpawnOrder(playerIndex, positionInSpawnOrder);
 
         PlayerSelectSlot selectedSlot = PlayerSelectSlots[positionInSpawnOrder];
-        // Set up player slot based on the selected player
-        selectedSlot.SetPlayerName($"Player {playerIndex + 1}");
+
 
         selectedSlot.RecieveColorSelect += RecieveColorChange;
+
+        selectedSlot.RecieveProfileSelect += RecieveProfileSelect;
+
+        // Set up player slot based on the selected player
+        selectedSlot.SetPlayerProfile(0);
 
 
         // TODO: grab default player profile
@@ -83,5 +90,11 @@ public class PlayerSelectController : MonoBehaviour
     public void RecieveColorChange(int playerIndex, CharacterDataManager.Characters newColor)
     {
         PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetCharacterForPlayer(playerIndex, newColor);
+    }
+
+    public void RecieveProfileSelect(int playerIndex, int profileIndex, string profileName)
+    {
+        // Set the player profile, labeling it as the default profile if we're only selecting the first profile index, which is the default profile name with no controls selected
+        PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetProfileForPlayer(playerIndex, profileName, profileIndex == 0 ? true : false);
     }
 }

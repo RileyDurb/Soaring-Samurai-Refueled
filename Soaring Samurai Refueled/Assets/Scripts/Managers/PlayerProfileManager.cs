@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PlayerProfileManager : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class PlayerProfileManager : MonoBehaviour
         public string Name = "";
 
         [Header("Input Settings")]
-        public string BindingsProfileFileName = ""; // File where the bindings are saved
+        public string BindingsProfileFileIdentifier = ""; // Name (that is passed into the bindings manager, so name without the file prefix and extension) that the bindings are saved under
 
 
         //[Header("Last Saved Information")]
@@ -28,8 +29,8 @@ public class PlayerProfileManager : MonoBehaviour
     }
 
     List<PlayerSettingsProfile> mSavedPlayerProfiles = new List<PlayerSettingsProfile>();
-    string mPlayerProfileFilenamePrefix = "PlayerProfile_";
-    string mPlayerSettingsFolderHierarchy = "/PlayerSettings/PlayerProfiles";
+    string mPlayerProfileFilenamePrefix = "PlayerProfile";
+    string mPlayerSettingsFolderHierarchy = "PlayerSettings/PlayerProfiles";
 
     // Start is called before the first frame update
     void Start()
@@ -43,7 +44,7 @@ public class PlayerProfileManager : MonoBehaviour
         
     }
     // public interface ////////////////////////////////////////////////////////////////////////////////
-    public void SetPlayerBindingProfileFile(string playerName, string bindingProfile)
+    public void SetPlayerBindingProfileFile(string playerName, string bindingProfileIdentifierName)
     {
         PlayerSettingsProfile playerProfile = GetSettingsProfile(playerName);
 
@@ -53,6 +54,24 @@ public class PlayerProfileManager : MonoBehaviour
             print($"PlayerProfileManager:SetPlayerBindingProfileFile: could not find profile for player name{playerName}");
             return;
         }
+
+        playerProfile.BindingsProfileFileIdentifier = bindingProfileIdentifierName;
+
+        SaveAllPlayerProfiles();
+    }
+
+    public string GetPlayerBindingProfileFileIdentifier(string playerName)
+    {
+        PlayerSettingsProfile playerProfile = GetSettingsProfile(playerName);
+
+        // Make sure player profile existed
+        if (playerProfile == null)
+        {
+            print($"PlayerProfileManager:GetPlayerBindingProfileFileIdentifier: could not find profile for player name{playerName}");
+            return "";
+        }
+
+        return playerProfile.BindingsProfileFileIdentifier;
     }
 
     public PlayerProfileError MakePlayerProfile(string playerName)
@@ -72,12 +91,35 @@ public class PlayerProfileManager : MonoBehaviour
         // Save profile as a file
         string fileSavePath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + mPlayerSettingsFolderHierarchy;
 
+        // Make a profile directory if it doesn't already exist
+        if (Directory.Exists(fileSavePath) == false)
+        {
+            Directory.CreateDirectory(fileSavePath);
+        }
+
         string currProfileAsJson = JsonUtility.ToJson(playerProfile, true);
         StreamWriter writer = new StreamWriter(fileSavePath + "/" + mPlayerProfileFilenamePrefix + "_" + playerProfile.Name + ".json", false);
         writer.WriteLine(currProfileAsJson);
         writer.Close();
 
         return PlayerProfileError.None;
+    }
+
+    public List<string> GetAllProfileNames()
+    {
+        List<string> settingsProfileNames = new List<string>();
+        
+        for (int  i = 0; i < mSavedPlayerProfiles.Count; i++)
+        {
+            settingsProfileNames.Add(mSavedPlayerProfiles[i].Name);
+        }
+
+        return settingsProfileNames;
+    }
+
+    public bool DoesProfileExist(string profileName)
+    {
+        return GetSettingsProfile(profileName) != null;
     }
 
     // Private helpers /////////////////////////////////////////////////////////////////////////////////
@@ -111,7 +153,7 @@ public class PlayerProfileManager : MonoBehaviour
         string profilesFilepath = FileIOHelpers.GetEnvironmentRelevantSaveFilePath() + mPlayerSettingsFolderHierarchy;
 
         // Return early if no profiles exist
-        if (File.Exists(profilesFilepath) == false)
+        if (Directory.Exists(profilesFilepath) == false)
         {
             return;
         }

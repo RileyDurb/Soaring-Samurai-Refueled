@@ -780,9 +780,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3556790297984201760, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_text
-      value: 'Combatant:
-
-        CPU'
+      value: 'Combatant:'
       objectReference: {fileID: 0}
     - target: {fileID: 3556790297984201760, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_fontSize
@@ -893,7 +891,8 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6109875763079648171, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
@@ -1186,6 +1185,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3556790297984201760, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
+      propertyPath: m_text
+      value: 'Combatant:'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556790297984201760, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_fontSize
       value: 24
       objectReference: {fileID: 0}
@@ -1290,11 +1293,16 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9176363728296462682, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
+      propertyPath: m_Name
+      value: Combatant Name Header Text
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176363728296462682, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6109875763079648171, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6fdcce4ea50ef384f84040fa41623c2b, type: 3}

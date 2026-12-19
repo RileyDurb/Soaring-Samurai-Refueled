@@ -282,6 +282,14 @@ public class PlayerCombatController : MonoBehaviour, IDamageable
         mNonPlayerControlled = !isPlayerControlled;
     }
 
+    public void SetHealthBarName(string newName)
+    {
+        if (mHealthBar != null)
+        {
+            mHealthBar.GetComponent<HealthBarController>().SetPlayerNameText(newName);
+        }
+    }
+
 
     // Action functions
   

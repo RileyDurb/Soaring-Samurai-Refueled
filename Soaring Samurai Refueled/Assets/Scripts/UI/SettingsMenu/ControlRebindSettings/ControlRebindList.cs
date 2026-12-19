@@ -190,7 +190,7 @@ public class ControlRebindList : MonoBehaviour
 
     //}
 
-    public void SaveInputBindings(int playerIndex)
+    public void SaveInputBindings(string playerProfileName)
     {
         //string currBindingOverridesJSON = mCurrMapToShow.SaveBindingOverridesAsJson();
 
@@ -210,12 +210,12 @@ public class ControlRebindList : MonoBehaviour
         
         InputBindingsManager inputBindingsMan = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
 
-        inputBindingsMan.SaveInputBindings(playerIndex, mCurrMapToShow);
+        inputBindingsMan.SaveInputBindings(playerProfileName, mCurrMapToShow);
 
     }
 
 
-    public void LoadInputBindings(int playerIndex)
+    public void LoadInputBindings(string playerProfileName)
     {
         //string filepath = Application.persistentDataPath + "/Settings/" + mSettings.ControlFilenamePrefix + "_Player_" + playerIndex.ToString() + ".json";
         //if (File.Exists(filepath) == false)
@@ -236,7 +236,7 @@ public class ControlRebindList : MonoBehaviour
 
         InputBindingsManager inputBindingsMan = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
 
-        inputBindingsMan.LoadInputBindings(playerIndex, mCurrMapToShow);
+        inputBindingsMan.LoadInputBindings(playerProfileName, mCurrMapToShow);
 
         RefreshAllControlDisplays();
     }

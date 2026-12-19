@@ -55,12 +55,24 @@ public class PlayerInputHandler : MonoBehaviour
                 }
 
                 //PlayerProfileManager playerProfileMan = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>();
+                MatchSetupSelectionInfo matchSetupInfo = PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>();
+                if (matchSetupInfo.IsPlayerProfileDefault(input.playerIndex)) // if profile is default
+                {
+                    // Get any default input bindings, which are jnamed by player and the index + 1
+                    inputBindingsMan.LoadInputBindings($"Player {input.playerIndex + 1}", input.currentActionMap);
+                }
+                else
+                {
+                    // Get the bindings profile name from the currently selected player profile
+                    string bindingProfileName = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>().GetPlayerBindingProfileFileIdentifier(matchSetupInfo.GetSelectedProfileForCharacter(input.playerIndex));
+                    inputBindingsMan.LoadInputBindings(bindingProfileName, input.currentActionMap);
+                }
+                    
 
-                inputBindingsMan.LoadInputBindings(input.playerIndex, input.currentActionMap);
 
 
-                // Player setup finished, tell match state manager that this player has joined
-                LevelScopeManagers.Instance.GetComponent<MatchStateManager>().OnPlayerJoined.Invoke(input.playerIndex);
+                    // Player setup finished, tell match state manager that this player has joined
+                    LevelScopeManagers.Instance.GetComponent<MatchStateManager>().OnPlayerJoined.Invoke(input.playerIndex);
 
 
                 break;

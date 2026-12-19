@@ -40,6 +40,7 @@ public class SimManager : MonoBehaviour
         get { return mInPause; }
     }
 
+    int mNumOtherItemsInPauseMenu = -1;
     // Debug related
     bool mDebugMode = false;
     bool mAllowDebug = true;
@@ -98,18 +99,19 @@ public class SimManager : MonoBehaviour
         }
 
         // Toggle pause menu on, or go back in pause menu, unpausing when we've closed the last pause menu item
-        if (Input.GetKeyUp(KeyCode.Escape) || Input.GetKeyUp(KeyCode.Equals) || Input.GetKey(KeyCode.Menu) || mPauseChangeQueued)
+        if (Input.GetKeyUp(KeyCode.Escape) || Input.GetKeyUp(KeyCode.Equals) || Input.GetKey(KeyCode.Menu))
         {
             MenuManager menuManager = LevelScopeManagers.Instance.GetComponent<MenuManager>();
             if (mInPause == false)
             {
+                mNumOtherItemsInPauseMenu = menuManager.NumItemsInPauseMenu();
                 menuManager.PushPauseMenu(mPrefabs["PauseMenu"]);
                 IsPaused = true;
             }
             else
             {
                 menuManager.PopPauseMenu();
-                if (menuManager.NumItemsInLayer(MenuManager.MenuLayers.PauseMenu) <= 0)
+                if (menuManager.NumItemsInLayer(MenuManager.MenuLayers.PauseMenu) <= mNumOtherItemsInPauseMenu)
                 {
                     IsPaused = false;
                 }
@@ -175,6 +177,11 @@ public class SimManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+    public void SetPausedOff()
+    {
+
+        IsPaused = false;
+    }
     // Helper functions /////////////////////////////////////////////////////////////////////////////////////
     void LoadPrefabs()
     {

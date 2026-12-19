@@ -14,6 +14,7 @@ public class PauseMenuButtonFunctions : MonoBehaviour
     [SerializeField] GameObject CODAQuitPrefab;
     [SerializeField] string QuitToMainMenuMessage;
     [SerializeField] string QuitGameMessage;
+
     public void ExitGame()
     {
         GameObject codaQuitPanel = LevelScopeManagers.Instance.GetComponent<MenuManager>().PushPauseMenu(CODAQuitPrefab);

@@ -773,6 +773,22 @@ public class MatchStateManager : MonoBehaviour
             CharacterDataManager.Characters characterToUse = setupInfo.GetSelectedCharacterForPlayer(playerIndex);
             mPlayers[playerIndex].SetCharacterVisuals(characterToUse);
         }
+
+        PlayerCombatController playerController = GetPlayerByIndex(playerIndex);
+        if (setupInfo.HasSelectedProfileForPlayer(playerIndex))
+        {
+            // Add case for setting profile controls
+            playerController.SetHealthBarName(setupInfo.GetSelectedProfileForCharacter(playerIndex));
+
+            //if (setupInfo.IsPlayerProfileDefault(playerIndex) == false)
+            //{
+            //    // Set up controls
+            //}
+        }
+        else // Just default to setting the name as a cpu for now
+        {
+            playerController.SetHealthBarName($"CPU {playerIndex + 1}");
+        }
     }
 
     public void StartFade()

@@ -6,8 +6,15 @@ public class MatchSetupSelectionInfo: MonoBehaviour
 {
     class PlayerCharacterSetupPackage
     {
+        [Header("Character Selection")]
         public CharacterDataManager.Characters SelectedCharacterColor;
         public bool HasSelectedCharacter = false;
+
+        [Header("Profile Selection")]
+
+        public string PlayerProfileName;
+        public bool HasPlayerProfile = false;
+        public bool IsDefaultPlayerProfile = true;
     }
 
     string mSelectedStageName;
@@ -85,6 +92,56 @@ public class MatchSetupSelectionInfo: MonoBehaviour
         else 
         {
             return true;
+        }
+    }
+    
+    public void SetProfileForPlayer(int playerIndex, string profileName, bool isDefaultProfile = false)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false)
+        {
+            mPlayerCharacterSetups.Add(playerIndex, new PlayerCharacterSetupPackage());
+        }
+
+        PlayerCharacterSetupPackage setupPackage = mPlayerCharacterSetups[playerIndex];
+        setupPackage.PlayerProfileName = profileName;
+        setupPackage.HasPlayerProfile = true;
+        setupPackage.IsDefaultPlayerProfile = isDefaultProfile;
+    }
+    public string GetSelectedProfileForCharacter(int playerIndex)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false)
+        {
+            mPlayerCharacterSetups.Add(playerIndex, new PlayerCharacterSetupPackage());
+        }
+
+        return mPlayerCharacterSetups[playerIndex].PlayerProfileName;
+    }
+
+    public bool HasSelectedProfileForPlayer(int playerIndex)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false || mPlayerCharacterSetups[playerIndex].HasPlayerProfile == false)
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+    public bool IsPlayerProfileDefault(int playerIndex)
+    {
+        if (mPlayerCharacterSetups.ContainsKey(playerIndex) == false)
+        {
+            return false;
+        }
+        else if (mPlayerCharacterSetups[playerIndex].IsDefaultPlayerProfile)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 }

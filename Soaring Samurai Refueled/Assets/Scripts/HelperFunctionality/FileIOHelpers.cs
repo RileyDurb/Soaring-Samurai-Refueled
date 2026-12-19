@@ -30,7 +30,7 @@ public class FileIOHelpers
 #if UNITY_EDITOR
         saveFilepath = "";
 #else
-        saveFilepath = Application.persistentDataPath;
+        saveFilepath = Application.persistentDataPath + "/";
 #endif
         return saveFilepath;
     }

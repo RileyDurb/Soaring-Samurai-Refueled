@@ -12,10 +12,14 @@ public class PlayerSelectSlot : MonoBehaviour
     public TextMeshProUGUI PlayerNameText;
     public ToggleBar ColorToggle;
     public Image PlayerImage;
+    public TMP_Dropdown PlayerProfileDropdown;
 
     // Event with 1st param being the player index, and the 2nd param being the spawn order of the slot they selected
     public Action<int, int > RecieveNewPlayerSelect;
     public Action<int, CharacterDataManager.Characters> RecieveColorSelect;
+
+    // Param 1: Player Index. Param 2: Profile Index. Param 3: Profile name
+    public Action<int, int, string> RecieveProfileSelect; 
 
     // private variables
     private int mPlayerSpawnOrderSlot = -1;
@@ -26,9 +30,16 @@ public class PlayerSelectSlot : MonoBehaviour
     [SerializeField] private Color EmptyColor = Color.black;
 
     // Getters and setters
-    public void SetPlayerName(string playerName)
+    //public void SetPlayerName(string playerName)
+    //{
+    //    PlayerNameText.text = PlayerNamePrefix;/* + "\n" + playerName;*/
+    //}
+
+    public void SetPlayerProfile(int profileIndex)
     {
-        PlayerNameText.text = PlayerNamePrefix + "\n" + playerName;
+        PlayerNameText.text = PlayerNamePrefix;
+        PlayerProfileDropdown.value = profileIndex;
+        RecieveProfileSelectFromDropdown(profileIndex);
     }
     public int OccupyingPlayerIndex => mOccupyingPlayerIndex;
 
@@ -41,6 +52,7 @@ public class PlayerSelectSlot : MonoBehaviour
 
         ColorToggle.OnValueChange += RecieveColorSelectFromToggleBar;
 
+        PlayerProfileDropdown.onValueChanged.AddListener(RecieveProfileSelectFromDropdown);
     }
 
     // Update is called once per frame
@@ -87,10 +99,44 @@ public class PlayerSelectSlot : MonoBehaviour
 
     public void SetToCPU()
     {
-        SetPlayerName("CPU");
+        ClearPlayerOptions();
         mOccupyingPlayerIndex = -1;
     }
 
+    public void FindProfileOptions()
+    {
+        List<string> playerProfileNames = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>().GetAllProfileNames();
+
+        PlayerProfileDropdown.ClearOptions();
+        List<TMP_Dropdown.OptionData> playerProfileOptions = new List<TMP_Dropdown.OptionData>();
+        TMP_Dropdown.OptionData option = new TMP_Dropdown.OptionData();
+        option.text = $"Player {mOccupyingPlayerIndex + 1}"; // Create default option being just the player name and index
+        playerProfileOptions.Add(option);
+        foreach (string profileName in playerProfileNames)
+        {
+            option = new TMP_Dropdown.OptionData();
+            option.text = profileName;
+            playerProfileOptions.Add(option);
+        }
+
+        PlayerProfileDropdown.AddOptions(playerProfileOptions);
+
+        PlayerProfileDropdown.SetValueWithoutNotify(0); // Default select the name being the player named by the index + 1
+    }
+
+    public void ClearPlayerOptions()
+    {
+        PlayerProfileDropdown.ClearOptions();
+
+        List<TMP_Dropdown.OptionData> playerProfileOptions = new List<TMP_Dropdown.OptionData>();
+        TMP_Dropdown.OptionData option = new TMP_Dropdown.OptionData();
+        option.text = "CPU";
+
+        playerProfileOptions.Add(option);
+        PlayerProfileDropdown.AddOptions(playerProfileOptions);
+
+        PlayerProfileDropdown.SetValueWithoutNotify(0);
+    }
     // Event subscriptions ////////////////////////////////////////////////////
     public void RecievePlayerSelect(int selectingPlayerIndex)
     {
@@ -102,6 +148,8 @@ public class PlayerSelectSlot : MonoBehaviour
         mOccupyingPlayerIndex = selectingPlayerIndex;
 
         FindColorOptions(); // Set list of color options (will pry refactor to grab the specific player's unlocked colors, or something like that, later)
+
+        FindProfileOptions();
 
         // Tell the subscribed controller that this slot has been selected, for the given player
         RecieveNewPlayerSelect?.Invoke(mOccupyingPlayerIndex, mPlayerSpawnOrderSlot);
@@ -121,6 +169,11 @@ public class PlayerSelectSlot : MonoBehaviour
         SetDisplayedPlayerColor(true, characterToSet); // Set image in player slot in menu
     }
 
+    public void RecieveProfileSelectFromDropdown(int profileIndex)
+    {
+        RecieveProfileSelect?.Invoke(mOccupyingPlayerIndex, profileIndex, PlayerProfileDropdown.options[profileIndex].text);
+    }
+
     // Private Helpers
     void SetDisplayedPlayerColor(bool haveColorEnabled, CharacterDataManager.Characters colorToUse = CharacterDataManager.Characters.BluePlayer)
     {
@@ -128,19 +181,13 @@ public class PlayerSelectSlot : MonoBehaviour
         {
             PlayerImage.color = EmptyColor; // Black out the character to show it as empty
             PlayerImage.material = null; // Remove any material that was used before
-            //PlayerImage.SetMaterialDirty();
-
-
-
             return;
         }
 
         CharacterVisuals.CharacterVisualData visualsForColor = PersistentScopeManagers.Instance.GetComponent<CharacterDataManager>().GetCharactersData(colorToUse);
         PlayerImage.color = Color.white; // Set color to white, for no overlaid color
-        //PlayerImage.
         // Use the material from the character visuals to display the character color. TODO: Change this out for setting the material on an actual idling spawned player that shows in the menu
         PlayerImage.material = visualsForColor.PlayerColorsMaterial;
-        //PlayerImage.SetMaterialDirty();
 
     }
 }

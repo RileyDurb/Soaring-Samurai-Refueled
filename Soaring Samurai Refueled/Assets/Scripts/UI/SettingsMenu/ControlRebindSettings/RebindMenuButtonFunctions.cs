@@ -1,3 +1,4 @@
+using MBT;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security;
@@ -15,6 +16,7 @@ public class RebindMenuButtonFunctions : MonoBehaviour
     [SerializeField] ControlRebindList mControlsRebindingListObject;
     [SerializeField] Slider mPlayerSelectorSlider;
     [SerializeField] TextMeshProUGUI mSelectedPlayerText;
+    [SerializeField] TMP_InputField PlayerProfileNameInput;
 
     // private variables
     InputBindingsManager mBindingsManagerRef;
@@ -25,8 +27,18 @@ public class RebindMenuButtonFunctions : MonoBehaviour
     {
         mBindingsManagerRef = PersistentScopeManagers.Instance.GetComponent<InputBindingsManager>();
 
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
 
-        mPlayerSelectorSlider.maxValue = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList.Count - 1;
+        if (matchMan != null)
+        {
+            mPlayerSelectorSlider.maxValue = matchMan.PlayerList.Count - 1;
+
+        }
+        else // probably in a menu
+        {
+            // Use player manager's count instead, to allow rebinding for all players
+            mPlayerSelectorSlider.maxValue = PlayerInputManager.instance.playerCount - 1;
+        }
 
         SetSelectedPlayer(0);
 
@@ -36,6 +48,8 @@ public class RebindMenuButtonFunctions : MonoBehaviour
         PlayerInputManager inputMan = LevelScopeManagers.Instance.GetComponent<PlayerInputManager>();
         inputMan.onPlayerJoined += RecievePlayerJoinedOrLeft; // Subscribe to player joining event so we can reset menu if we have the joining player selected
         inputMan.onPlayerLeft +=RecievePlayerJoinedOrLeft; // Subscribe to player leaving event so we can reset menu if we have the leaving player selected
+
+        //PlayerProfileNameInput
     }
 
     // Update is called once per frame
@@ -94,10 +108,23 @@ public class RebindMenuButtonFunctions : MonoBehaviour
         mSelectedPlayerIndex = newSelectedPlayer; // Set the player to target for player specific menu items
 
         // Find target player controller to get name
-        List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
-        PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
 
-        mSelectedPlayerText.text = "Selected Player: " + targetPlayer.PlayerName; // Set player name
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        if (matchMan != null)
+        {
+            List<PlayerCombatController> players = matchMan.PlayerList;
+            PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
+
+            mSelectedPlayerText.text = "Selected Player: " + targetPlayer.PlayerName; // Set player name
+        }
+        else // probably in the main or a non-level menu, just use player index, at least for now
+        {
+            mSelectedPlayerText.text = $"Selected Player: Player {mSelectedPlayerIndex + 1}";
+        }
+
+
+
 
 
         string currentInputMap = mSettings.mDefaultInputMapName;
@@ -163,12 +190,61 @@ public class RebindMenuButtonFunctions : MonoBehaviour
 
     public void TriggerInputBindingsSave()
     {
-        mControlsRebindingListObject.SaveInputBindings(mSelectedPlayerIndex);
+        string profileNameToUse = PlayerProfileNameInput.text;
+
+        bool isDefaultProfile = false;
+        if (profileNameToUse == "")
+        {
+            isDefaultProfile = true;
+            profileNameToUse = $"Player {mSelectedPlayerIndex + 1}";
+        }
+
+        mControlsRebindingListObject.SaveInputBindings(profileNameToUse);
+
+        if (isDefaultProfile == false)
+        {
+            PlayerProfileManager profileManager = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>();
+
+
+            // Save to player profile, rebinding if necessary
+            if (profileManager.DoesProfileExist(profileNameToUse) == false)
+            {
+                profileManager.MakePlayerProfile(profileNameToUse);
+            }
+
+            profileManager.SetPlayerBindingProfileFile(profileNameToUse, profileNameToUse);
+        }
+
     }
 
     public void TriggerInputBindingsLoad()
     {
-        mControlsRebindingListObject.LoadInputBindings(mSelectedPlayerIndex);
+        string playerProfileNameToUse = PlayerProfileNameInput.text;
+
+        bool isDefaultProfile = false;
+        if (playerProfileNameToUse == "")
+        {
+            isDefaultProfile = true;
+            playerProfileNameToUse = $"Player {mSelectedPlayerIndex + 1}";
+        }
+
+        string bindingsProfileName = "";
+
+        if (isDefaultProfile)
+        {
+            bindingsProfileName = playerProfileNameToUse;
+        }
+        else
+        {
+            PlayerProfileManager profileManager = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>();
+            
+            if (profileManager.DoesProfileExist(playerProfileNameToUse))
+            {
+                bindingsProfileName = profileManager.GetPlayerBindingProfileFileIdentifier(playerProfileNameToUse);
+            }
+        }
+
+        mControlsRebindingListObject.LoadInputBindings(bindingsProfileName);
     }
 
     // Event subscriptions
