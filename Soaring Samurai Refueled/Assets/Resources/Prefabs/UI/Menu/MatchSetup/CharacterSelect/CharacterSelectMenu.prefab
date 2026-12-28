@@ -284,6 +284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8866346312442462623}
   - component: {fileID: 414019606637181210}
+  - component: {fileID: 9204484403943582890}
   m_Layer: 5
   m_Name: CharacterSelectMenu
   m_TagString: Untagged
@@ -334,6 +335,20 @@ MonoBehaviour:
   PlayerSelectSlots:
   - {fileID: 2396542581363763908}
   - {fileID: 6012909344835306326}
+--- !u!114 &9204484403943582890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2205227687746342088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e292a3f1e4033b34c8de593d031eedff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CursorPrefab: {fileID: 3623928189522748461, guid: eb73d72adc08a1c499168af7e82f837a, type: 3}
+  UILayerForCursors: 0
 --- !u!1 &4016245207644851228
 GameObject:
   m_ObjectHideFlags: 0

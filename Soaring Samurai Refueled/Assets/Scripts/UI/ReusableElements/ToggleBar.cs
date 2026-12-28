@@ -27,6 +27,11 @@ public class ToggleBar : MonoBehaviour
     // State variables
     int mCurrSelectedItemIndex = -1;
 
+    private void Awake()
+    {
+        LeftButton.interactable = false;
+        RightButton.interactable = false;
+    }
     // Start is called before the first frame update
     void Start()
     {
@@ -53,7 +58,19 @@ public class ToggleBar : MonoBehaviour
 
         mCurrSelectedItemIndex = firstSelectedIndex;
 
-        SelectedItemText.text = mItems[mCurrSelectedItemIndex]; // Update text
+        if (itemsToSelectAmoung.Count > 1)
+        {
+            LeftButton.interactable = true;
+            RightButton.interactable = true;
+        }
+        else
+        {
+            LeftButton.interactable = false;
+            RightButton.interactable = false;
+        }
+
+
+            SelectedItemText.text = mItems[mCurrSelectedItemIndex]; // Update text
     }
 
     public void SetSelectedItemWithoutNotify(int indexToSelect)

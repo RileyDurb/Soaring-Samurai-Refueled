@@ -180,6 +180,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MenuSelect"",
+                    ""type"": ""Button"",
+                    ""id"": ""b00e3840-0ba3-4ea4-806c-1b16d03acfe3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -488,6 +497,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""MenuBack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cbff6fae-c03d-4db1-961c-ff6bfe5b222f"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuSelect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -947,6 +967,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Combat_Pause = m_Combat.FindAction("Pause", throwIfNotFound: true);
         m_Combat_Sprint = m_Combat.FindAction("Sprint", throwIfNotFound: true);
         m_Combat_MenuBack = m_Combat.FindAction("MenuBack", throwIfNotFound: true);
+        m_Combat_MenuSelect = m_Combat.FindAction("MenuSelect", throwIfNotFound: true);
         // Combat2
         m_Combat2 = asset.FindActionMap("Combat2", throwIfNotFound: true);
         m_Combat2_Move = m_Combat2.FindAction("Move", throwIfNotFound: true);
@@ -1050,6 +1071,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Combat_Pause;
     private readonly InputAction m_Combat_Sprint;
     private readonly InputAction m_Combat_MenuBack;
+    private readonly InputAction m_Combat_MenuSelect;
     /// <summary>
     /// Provides access to input actions defined in input action map "Combat".
     /// </summary>
@@ -1101,6 +1123,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Combat/MenuBack".
         /// </summary>
         public InputAction @MenuBack => m_Wrapper.m_Combat_MenuBack;
+        /// <summary>
+        /// Provides access to the underlying input action "Combat/MenuSelect".
+        /// </summary>
+        public InputAction @MenuSelect => m_Wrapper.m_Combat_MenuSelect;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1157,6 +1183,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @MenuBack.started += instance.OnMenuBack;
             @MenuBack.performed += instance.OnMenuBack;
             @MenuBack.canceled += instance.OnMenuBack;
+            @MenuSelect.started += instance.OnMenuSelect;
+            @MenuSelect.performed += instance.OnMenuSelect;
+            @MenuSelect.canceled += instance.OnMenuSelect;
         }
 
         /// <summary>
@@ -1198,6 +1227,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @MenuBack.started -= instance.OnMenuBack;
             @MenuBack.performed -= instance.OnMenuBack;
             @MenuBack.canceled -= instance.OnMenuBack;
+            @MenuSelect.started -= instance.OnMenuSelect;
+            @MenuSelect.performed -= instance.OnMenuSelect;
+            @MenuSelect.canceled -= instance.OnMenuSelect;
         }
 
         /// <summary>
@@ -1555,6 +1587,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMenuBack(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MenuSelect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMenuSelect(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Combat2" which allows adding and removing callbacks.

@@ -14,7 +14,8 @@ public class MenuManager : MonoBehaviour
     {
         GameplayMenu,
         PauseMenu,
-        Popups
+        Popups,
+        Cursors
     }
 
     // Private class definitions
@@ -310,15 +311,20 @@ public class MenuManager : MonoBehaviour
     // Creates an UI object from the given prefab. By default, puts it in the front of the menu layer
     public GameObject PushGameplayMenu(GameObject uiPrefabToUse, bool addToCurrentLayerLevel = false)
     {
-        return PushItem(MenuLayers.GameplayMenu, uiPrefabToUse);
+        return PushItem(MenuLayers.GameplayMenu, uiPrefabToUse, addToCurrentLayerLevel);
     }
 
     // Creates an UI object from the given prefab. By default, puts it in the front of the menu layer
     public GameObject PushPauseMenu(GameObject uiPrefabToUse, bool addToCurrentLayerLevel = false)
     {
-        return PushItem(MenuLayers.PauseMenu, uiPrefabToUse);
+        return PushItem(MenuLayers.PauseMenu, uiPrefabToUse, addToCurrentLayerLevel);
     }
 
+    // Creates an UI object from the given prefab. By default, puts it in the front of the menu layer
+    public GameObject PushCursor(GameObject uiPrefabToUse, bool addToCurrentLayerLevel = true)
+    {
+        return PushItem(MenuLayers.Cursors, uiPrefabToUse, addToCurrentLayerLevel);
+    }
 
 
 
@@ -331,6 +337,11 @@ public class MenuManager : MonoBehaviour
     public void PopPauseMenu()
     {
         PopItem(MenuLayers.PauseMenu);
+    }
+
+    public void PopCursor()
+    {
+        PopItem(MenuLayers.Cursors);
     }
 
     // Creates an UI object from the given prefab. By default, puts it above the current top layer and hides the previous top

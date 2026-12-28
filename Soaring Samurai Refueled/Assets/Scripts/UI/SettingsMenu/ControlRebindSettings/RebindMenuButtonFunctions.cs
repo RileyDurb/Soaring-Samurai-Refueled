@@ -17,6 +17,7 @@ public class RebindMenuButtonFunctions : MonoBehaviour
     [SerializeField] Slider mPlayerSelectorSlider;
     [SerializeField] TextMeshProUGUI mSelectedPlayerText;
     [SerializeField] TMP_InputField PlayerProfileNameInput;
+    [SerializeField] TextInputDropdown ExistingPlayerProfilesDropdownAndText;
 
     // private variables
     InputBindingsManager mBindingsManagerRef;
@@ -44,6 +45,8 @@ public class RebindMenuButtonFunctions : MonoBehaviour
 
 
         PopulateInputMappingDropdown();
+
+        RefreshExistingProfilesDropdown();
 
         PlayerInputManager inputMan = LevelScopeManagers.Instance.GetComponent<PlayerInputManager>();
         inputMan.onPlayerJoined += RecievePlayerJoinedOrLeft; // Subscribe to player joining event so we can reset menu if we have the joining player selected
@@ -213,6 +216,8 @@ public class RebindMenuButtonFunctions : MonoBehaviour
             }
 
             profileManager.SetPlayerBindingProfileFile(profileNameToUse, profileNameToUse);
+
+            RefreshExistingProfilesDropdown();
         }
 
     }
@@ -255,5 +260,15 @@ public class RebindMenuButtonFunctions : MonoBehaviour
             SetSelectedPlayer(newPlayerInputComp.playerIndex);
         }
         //print($"Player {newPlayerInputComp.playerIndex} joined or left");
+    }
+
+
+    // Private helpers
+    void RefreshExistingProfilesDropdown()
+    {
+        List<string> playerProfileNames = PersistentScopeManagers.Instance.GetComponent<PlayerProfileManager>().GetAllProfileNames();
+
+
+        ExistingPlayerProfilesDropdownAndText.InitializeWithOptions(playerProfileNames);
     }
 }

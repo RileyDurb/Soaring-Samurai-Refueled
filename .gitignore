@@ -52,6 +52,7 @@ ExportedObj/
 
 # Player telemetry generated from the game
 /Soaring Samurai Refueled/Telemetry
+/Soaring Samurai Refueled/PlayerSettings
 
 # Unity3D generated meta files
 *.pidb.meta

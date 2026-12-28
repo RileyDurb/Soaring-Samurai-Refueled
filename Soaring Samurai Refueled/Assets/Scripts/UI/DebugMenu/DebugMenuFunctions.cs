@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class DebugMenuFunctions : MonoBehaviour
@@ -56,7 +57,19 @@ public class DebugMenuFunctions : MonoBehaviour
         CPUModeDropdown.onValueChanged.AddListener(SelectCPUMode); // Add select event to occur when value is changed
 
         // Set number of players for player edit target slider
-        PlayerToChangeSlider.maxValue = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList.Count - 1;
+
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        if (matchMan != null)
+        {
+            PlayerToChangeSlider.maxValue = matchMan.PlayerList.Count - 1;
+
+        }
+        else // probably in a menu
+        {
+            // Use player manager's count instead, to allow rebinding for all players
+            PlayerToChangeSlider.maxValue = PlayerInputManager.instance.playerCount - 1;
+        }
 
 
         // Get stage data
@@ -99,21 +112,18 @@ public class DebugMenuFunctions : MonoBehaviour
     public void ResetRoundTime()
     {
         MatchStateManager matchStateMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
-        LevelScopeManagers.Instance.GetComponent<DebugHotkeyManager>().SetRoundTime(matchStateMan.MatchStats.MaxRoundTime);
+
+        if (matchStateMan)
+        {
+            LevelScopeManagers.Instance.GetComponent<DebugHotkeyManager>().SetRoundTime(matchStateMan.MatchStats.MaxRoundTime);
+        }
     }
 
     public void SelectCharacter(int optionIndex)
     {
         int targetPlayerIndex = mSelectedPlayerIndex;
-        List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
 
-        PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
 
-        if (targetPlayer == null)
-        {
-            print("DebugMenuFunctions:SelectCharacter: no player of index " + targetPlayerIndex.ToString() + " could be found.");
-            return;
-        }
         CharacterDataManager.Characters characterToBe = CharacterDataManager.Characters.BluePlayer;
         bool optionWasValid = Enum.TryParse(CharacterSelectDropdownRef.options[optionIndex].text + "Player", out characterToBe);
 
@@ -126,7 +136,25 @@ public class DebugMenuFunctions : MonoBehaviour
         // Save this as the newly selected character color for when the match restarts
         PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().SetCharacterForPlayer(mSelectedPlayerIndex, characterToBe);
 
-        targetPlayer.SetCharacterVisuals(characterToBe);
+        // Set the character color directly
+        MatchStateManager matchStateMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        if (matchStateMan)
+        {
+
+            List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
+
+            PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
+
+            if (targetPlayer == null)
+            {
+                print("DebugMenuFunctions:SelectCharacter: no player of index " + targetPlayerIndex.ToString() + " could be found.");
+                return;
+            }
+
+            targetPlayer.SetCharacterVisuals(characterToBe);
+        }
+
     }
 
     public void SelectCPUMode(int optionIndex)
@@ -134,7 +162,17 @@ public class DebugMenuFunctions : MonoBehaviour
 
         // Get selected player
         int targetPlayerIndex = mSelectedPlayerIndex;
-        List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
+
+        MatchStateManager matchStateMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        // Make sure the match state manager exists (debug menu is accessible outside of a level, which is where it exists)
+        if (matchStateMan == null)
+        {
+            return;
+        }
+
+        List<PlayerCombatController> players = matchStateMan.PlayerList;
+
         PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
         if (targetPlayer == null)
         {
@@ -160,16 +198,25 @@ public class DebugMenuFunctions : MonoBehaviour
     {
         mSelectedPlayerIndex = (int)PlayerToChangeSlider.value; // Set the player to target for player specific menu items
 
-        // Find target player controller to get name
-        List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
-        PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
+        // Get player name
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
 
-        SelectedPlayerText.text = "Selected Player: " + targetPlayer.PlayerName; // Set player name
+        if (matchMan != null)
+        {
+            List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
 
-        // Update dropdowns to show current value
-        CharacterSelectDropdownRef.SetValueWithoutNotify((int)targetPlayer.CharacterVisualsName);
-        CPUModeDropdown.SetValueWithoutNotify((int)targetPlayer.GetComponent<AIBehaviour>().CurrAIMode);
+            PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == mSelectedPlayerIndex; });
 
+            SelectedPlayerText.text = "Selected Player: " + targetPlayer.PlayerName; // Set player name
+
+            // Update dropdowns to show current value
+            CharacterSelectDropdownRef.SetValueWithoutNotify((int)targetPlayer.CharacterVisualsName);
+            CPUModeDropdown.SetValueWithoutNotify((int)targetPlayer.GetComponent<AIBehaviour>().CurrAIMode);
+        }
+        else // probably in the main or a non-level menu, just use player index, at least for now
+        {
+            SelectedPlayerText.text = $"Selected Player: Player {mSelectedPlayerIndex + 1}";
+        }
     }
 
     public void ToggleTimePaused()
@@ -181,7 +228,12 @@ public class DebugMenuFunctions : MonoBehaviour
     {
         mStageDataManagerObject.SetStage(StageSelectDropdown.options[optionIndex].text);
 
-        LevelScopeManagers.Instance.GetComponent<MatchStateManager>().ResetPlayerPositions();
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        if (matchMan != null)
+        {
+            matchMan.ResetPlayerPositions();
+        }
     }
 
     public void ToggleCPUModeSpecificPlayer(int playerIndex)
@@ -189,7 +241,16 @@ public class DebugMenuFunctions : MonoBehaviour
 
         // Get selected player
         int targetPlayerIndex = playerIndex;
-        List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
+
+        MatchStateManager matchMan = LevelScopeManagers.Instance.GetComponent<MatchStateManager>();
+
+        // Just return if no match manager, right now there's nothing to set if not in a match, as there's no persistent CPU behaviour that won't get set by the character select menu
+        if (matchMan == null)
+        {
+            return;
+        }
+
+        List<PlayerCombatController> players = matchMan.PlayerList;
         PlayerCombatController targetPlayer = players.Find((PlayerCombatController player) => { return player.PlayerIndex == playerIndex; });
         if (targetPlayer == null)
         {
