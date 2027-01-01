@@ -361,7 +361,10 @@ public class MenuManager : MonoBehaviour
         return NumItemsInLayer(MenuLayers.PauseMenu);
     }
 
-
+    public GameObject GetParentCanvas()
+    {
+        return mCanvasRef;
+    }
 
 
 }

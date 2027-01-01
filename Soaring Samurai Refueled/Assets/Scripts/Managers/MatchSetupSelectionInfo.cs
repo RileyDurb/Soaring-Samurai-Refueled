@@ -18,6 +18,7 @@ public class MatchSetupSelectionInfo: MonoBehaviour
     }
 
     string mSelectedStageName;
+    [SerializeField] string mDefaultSelectedStageName;
     [SerializeField] string mMatchSceneName = "TestArena";
     [SerializeField] string mSceneBeforeStageSelect = "MainMenu";
 
@@ -34,6 +35,10 @@ public class MatchSetupSelectionInfo: MonoBehaviour
         return mSelectedStageName;
     }
 
+    public string GetDefaultStageName()
+    {
+        return mDefaultSelectedStageName;
+    }
     public string GetMatchSceneName()
     {
         return mMatchSceneName;

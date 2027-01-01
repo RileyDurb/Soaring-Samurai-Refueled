@@ -101,6 +101,9 @@ public class CursorManager : MonoBehaviour
 
         // Initialize the cursor
         playerCursorComp.InitializeWithPlayerIndex(newPlayerInputComp.playerIndex);
+
+        // Set the parent canvas so it can scale itself properly with the resolution
+        playerCursorComp.SetParentCanvas(LevelScopeManagers.Instance.GetComponent<MenuManager>().GetParentCanvas().GetComponent<RectTransform>());
     }
 
     void DeactivatePlayerCursor(PlayerInput newPlayerInputComp)

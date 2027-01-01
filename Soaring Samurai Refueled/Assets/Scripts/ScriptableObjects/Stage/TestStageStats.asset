@@ -16,3 +16,6 @@ MonoBehaviour:
   BackgroundImageScale: 12.99
   MaxMoveBounds: {x: 10, y: 10}
   MaxPlayerSpacingBounds: {x: 4, y: 4}
+  MatchStartCenterPosition: {x: 0, y: 0}
+  ShowMaxMoveBoundLines: 0
+  ShowPlayerSpacingBounds: 0

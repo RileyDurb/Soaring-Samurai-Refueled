@@ -15,10 +15,25 @@ MonoBehaviour:
   mAvailableStages:
   - Name: Port City
     SizeType: 4
-    StatsObject: {fileID: 11400000, guid: b5ae334b12663bf4d9fc5492219bf317, type: 2}
+    StartingStatsObject: {fileID: 11400000, guid: b5ae334b12663bf4d9fc5492219bf317, type: 2}
+    StageSectionList: []
+    StartingStageSectionIndex: -1
   - Name: Busy Mausoleum
     SizeType: 2
-    StatsObject: {fileID: 11400000, guid: 5c374d603446ca74e938eade9b105da0, type: 2}
+    StartingStatsObject: {fileID: 11400000, guid: 5c374d603446ca74e938eade9b105da0, type: 2}
+    StageSectionList: []
+    StartingStageSectionIndex: -1
   - Name: Serene Mountain
     SizeType: 1
-    StatsObject: {fileID: 11400000, guid: d70f39fc99a4f964f8a77dfc327efd6d, type: 2}
+    StartingStatsObject: {fileID: 11400000, guid: d70f39fc99a4f964f8a77dfc327efd6d, type: 2}
+    StageSectionList: []
+    StartingStageSectionIndex: -1
+  - Name: Snowy Trail Overlook
+    SizeType: 2
+    StartingStatsObject: {fileID: 11400000, guid: 2cf3f6a295c26da4a85962f2fc8b0b9f, type: 2}
+    StageSectionList:
+    - {fileID: 11400000, guid: 2cf3f6a295c26da4a85962f2fc8b0b9f, type: 2}
+    - {fileID: 11400000, guid: f0001b90f9f527649a0799712b303370, type: 2}
+    - {fileID: 11400000, guid: b32ec3a4b0e3f2a4b9301dd82c34619b, type: 2}
+    - {fileID: 11400000, guid: ed9fba77748887b46af39bc70e015117, type: 2}
+    StartingStageSectionIndex: -1

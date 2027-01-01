@@ -99,8 +99,8 @@ public class CameraFollow : MonoBehaviour
 
         // Save stage stats and bind to recieving stage stat updates
         StageDataManager stageDataMan = PersistentScopeManagers.Instance.GetComponent<StageDataManager>();
-        mStageStats = stageDataMan.mStageStats;
-        stageDataMan.mOnStageChanged += RecieveNewStageStats;
+        mStageStats = stageDataMan.mCurrStageSectionStats;
+        stageDataMan.mOnStageSectionChanged += RecieveNewStageSectionStats;
 
         // Add each player as a follow object
         List<PlayerCombatController> players = LevelScopeManagers.Instance.GetComponent<MatchStateManager>().PlayerList;
@@ -412,9 +412,9 @@ public class CameraFollow : MonoBehaviour
     }
 
 
-    void RecieveNewStageStats(StageDataManager.StageInfo newStageInfo)
+    void RecieveNewStageSectionStats(StageStats newStageSectionStats)
     {
-        mStageStats = newStageInfo.StatsObject;
+        mStageStats = newStageSectionStats;
     }
     // //////////////////////////////////////////////////////////////////////////////
     // Public Interface /////////////////////////////////////////////////////////////

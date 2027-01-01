@@ -72,6 +72,10 @@ MonoBehaviour:
     AnchorMin: {x: 0.5, y: 0.5}
     AnchorMax: {x: 0.5, y: 0.5}
     Pivot: {x: 0.5, y: 0.5}
+  - LayerToApplyTo: 3
+    AnchorMin: {x: 0, y: 0}
+    AnchorMax: {x: 0, y: 0}
+    Pivot: {x: 0.5, y: 0.5}
   mUseDebugNames: 0
 --- !u!114 &6965499727050373144
 MonoBehaviour:

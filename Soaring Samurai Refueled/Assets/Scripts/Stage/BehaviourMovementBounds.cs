@@ -36,8 +36,8 @@ public class BehaviourMovementBounds : MonoBehaviour
     void Start()
     {
         mCamRef = GameObject.Find("Main Camera");
-        mStats = PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mStageStats;
-        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mOnStageChanged += UpdateInfoFromStageChange;
+        mStats = PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mCurrStageSectionStats;
+        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mOnStageSectionChanged += UpdateInfoFromStageSectionChange;
         mMovementBoundsDebugSpriteView = mMovementBoundsObject.GetComponent<DebugSpriteView>();
     }
 
@@ -124,8 +124,8 @@ public class BehaviourMovementBounds : MonoBehaviour
 
     }
 
-    void UpdateInfoFromStageChange(StageDataManager.StageInfo newStage)
+    void UpdateInfoFromStageSectionChange(StageStats newStageSectionStats)
     {
-        mStats = newStage.StatsObject;
+        mStats = newStageSectionStats;
     }
 }

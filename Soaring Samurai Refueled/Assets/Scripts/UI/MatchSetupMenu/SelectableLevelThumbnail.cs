@@ -79,7 +79,7 @@ public class SelectableLevelThumbnail : MonoBehaviour, ISelectHandler, IPointerE
         mRepresentedStageName = newStageInfo.Name;
 
         // Set the sprite from the stage info
-        ThumbnailImage.sprite = mStageStats.StatsObject.BackgroundImage;
+        ThumbnailImage.sprite = mStageStats.StartingStatsObject.BackgroundImage;
     }
 
     public string GetRepresentedStageName()

@@ -46,7 +46,7 @@ public class MatchStateManager : MonoBehaviour
     StageDataManager mStageDataManagerRef;
 
     // Round Start Message Variables
-    [SerializeField]GameObject mMatchStartMessagePrefab;
+    [SerializeField] GameObject mMatchStartMessagePrefab;
     GameObject mMatchStartMessageObject;
 
     // Match win menu variables
@@ -91,18 +91,18 @@ public class MatchStateManager : MonoBehaviour
 
 
     // Getters and setters
-    public List<PlayerCombatController> PlayerList {  get { return mPlayers; } }
+    public List<PlayerCombatController> PlayerList { get { return mPlayers; } }
 
-    public int CurrRoundTimeTrimmed {  get { return (int)mCurrMatchTimer; } }
+    public int CurrRoundTimeTrimmed { get { return (int)mCurrMatchTimer; } }
 
     public MatchState CurrMatchState { get { return mCurrMatchState; } }
 
     public float RoundTimeUntrimmed { set { mCurrMatchTimer = value; } }
 
-    public MatchTuningStats MatchStats { get { return mMatchStats; } }  
-    public bool TimerPaused { 
+    public MatchTuningStats MatchStats { get { return mMatchStats; } }
+    public bool TimerPaused {
         get { return mTimerPaused; }
-        set { mTimerPaused = value; } 
+        set { mTimerPaused = value; }
     }
 
     // Start is called before the first frame update
@@ -112,7 +112,13 @@ public class MatchStateManager : MonoBehaviour
 
         mStageDataManagerRef = PersistentScopeManagers.Instance.GetComponent<StageDataManager>(); // get and save stage data manager object
 
-        mStageDataManagerRef.SetStage(PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>().GetSelectedStageName()); // Sets stage from the currently selected stage
+        MatchSetupSelectionInfo setupSelections = PersistentScopeManagers.Instance.GetComponent<MatchSetupSelectionInfo>();
+        string selectedStageName = setupSelections.GetSelectedStageName();
+        if (selectedStageName == null)
+        {
+            selectedStageName = setupSelections.GetDefaultStageName();
+        }
+        mStageDataManagerRef.SetStage(selectedStageName); // Sets stage from the currently selected stage
 
         // Makes a list of all current players
         PlayerCombatController[] players = FindObjectsByType<PlayerCombatController>(FindObjectsSortMode.None);
@@ -283,7 +289,7 @@ public class MatchStateManager : MonoBehaviour
                 if (mMatchStats.ResetPositionsOnMatchStart)
                 {
                     // Reset player position
-                    currPlayer.GetComponent<Rigidbody2D>().position = currSpawnVec + mStageDataManagerRef.mStageStats.MatchStartCenterPosition;
+                    currPlayer.GetComponent<Rigidbody2D>().position = currSpawnVec + mStageDataManagerRef.mCurrStageInfo.StartingStatsObject.MatchStartCenterPosition;
                 }
             }
             else // For subsequent rounds
@@ -291,7 +297,7 @@ public class MatchStateManager : MonoBehaviour
                 if (mMatchStats.ResetPositionsOnRoundStart)
                 {
                     // Reset player position
-                    currPlayer.GetComponent<Rigidbody2D>().position = currSpawnVec + mStageDataManagerRef.mStageStats.MatchStartCenterPosition;
+                    currPlayer.GetComponent<Rigidbody2D>().position = currSpawnVec + mStageDataManagerRef.mCurrStageSectionStats.MatchStartCenterPosition;
                 }
             }
 
@@ -349,7 +355,7 @@ public class MatchStateManager : MonoBehaviour
         
         // Setup camera
         camBehaviour.CurrFollowMode = CameraFollow.FollowMode.NoFollow;
-        camBehaviour.transform.position = new Vector3(mStageDataManagerRef.mStageStats.MatchStartCenterPosition.x, mStageDataManagerRef.mStageStats.MatchStartCenterPosition.y, camBehaviour.transform.position.z);
+        camBehaviour.transform.position = new Vector3(mStageDataManagerRef.mCurrStageSectionStats.MatchStartCenterPosition.x, mStageDataManagerRef.mCurrStageSectionStats.MatchStartCenterPosition.y, camBehaviour.transform.position.z);
         camComponent.orthographicSize = mMatchStats.CinematicCamSize / 2.0f;
 
         float currTimePassed = 0.0f;
@@ -410,22 +416,20 @@ public class MatchStateManager : MonoBehaviour
         // Block all combat actions
         LevelScopeManagers.Instance.GetComponent<InputBlockingManager>().BlockInputType(InputBlockingManager.InputType.CombatAction);
 
+        // Spawns match start messages if they don't exist already
         if (mMatchStartMessageObject == null)
         {
             mMatchStartMessageObject = LevelScopeManagers.Instance.GetComponent<MenuManager>().PushPopup(mMatchStartMessagePrefab);
+        }
 
-            // Animation plays automatically on spawn, so don't need to trigger state
+        // Plays animation on match start messages (differes for first round and subsequent rounds, to let subsequent rounds start faster
+        if (mCurrRoundNumber == 0)
+        {
+            mMatchStartMessageObject.GetComponent<AnimationController>().SetAnimationState("MatchStartSequence");
         }
         else
         {
-            if (mCurrRoundNumber == 0)
-            {
-                mMatchStartMessageObject.GetComponent<AnimationController>().SetAnimationState("MatchStartSequence");
-            }
-            else
-            {
-                mMatchStartMessageObject.GetComponent<AnimationController>().SetAnimationState("MatchRound2StartSequence");
-            }
+            mMatchStartMessageObject.GetComponent<AnimationController>().SetAnimationState("MatchRound2StartSequence");
         }
 
         // Set up any delay to players being able to move

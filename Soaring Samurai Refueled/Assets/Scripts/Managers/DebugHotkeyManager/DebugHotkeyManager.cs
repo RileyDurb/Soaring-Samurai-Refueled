@@ -1,6 +1,8 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Class for holding debug hokeys, to make them easy to find, and for easily disabling them all at once
 public class DebugHotkeyManager : MonoBehaviour
@@ -80,10 +82,24 @@ public class DebugHotkeyManager : MonoBehaviour
                 }
             }
 
-            if (Input.GetKeyUp(KeyCode.N))
+            if (Input.GetKeyUp(KeyCode.N)) // Restart match hotkey
             {
                 LevelScopeManagers.Instance.GetComponent<MatchStateManager>().RestartMatch();
             }
+
+            if (Keyboard.current.digit1Key.wasReleasedThisFrame)
+            {
+                SetStageSection(1);
+            }
+            if (Keyboard.current.digit2Key.wasReleasedThisFrame)
+            {
+                SetStageSection(2);
+            }
+            if (Keyboard.current.digit3Key.wasReleasedThisFrame)
+            {
+                SetStageSection(3);
+            }
+
         }
 
     }
@@ -120,4 +136,9 @@ public class DebugHotkeyManager : MonoBehaviour
     {
         SetTimerPaued(!LevelScopeManagers.Instance.GetComponent<MatchStateManager>().TimerPaused);
     }
+
+    public void SetStageSection(int sectionIndex)
+    {
+        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().SetStageSection(sectionIndex);
+    }    
 }

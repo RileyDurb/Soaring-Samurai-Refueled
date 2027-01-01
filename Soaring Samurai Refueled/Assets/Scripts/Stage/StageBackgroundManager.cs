@@ -8,13 +8,14 @@ public class StageBackgroundManager : MonoBehaviour
     enum BackgroundMode
     {
         StillImage,
-        Panorama
+        Panorama,
+        MultipleTransitions
     }
 
 
     // Private Variables ///////////////////////////////////////////////
 
-    [SerializeField] BackgroundMode mCurrBackgroundmode = BackgroundMode.StillImage;
+    [SerializeField] BackgroundMode mCurrBackgroundMode = BackgroundMode.StillImage;
 
     [SerializeField] List<GameObject> panoramaTextureObjects;
     [SerializeField] List<float> panoramaTextureXOffsets;
@@ -31,7 +32,7 @@ public class StageBackgroundManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        mStats = PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mStageStats;
+        mStats = PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mCurrStageSectionStats;
         if (mBackgroundImageObject != null)
         {
             mBackgroundSpriteComp = mBackgroundImageObject.GetComponent<SpriteRenderer>();
@@ -40,7 +41,7 @@ public class StageBackgroundManager : MonoBehaviour
             mCurrBackgroundScale = mStats.BackgroundImageScale;
         }
 
-        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mOnStageChanged += UpdateInfoFromStageChange;
+        PersistentScopeManagers.Instance.GetComponent<StageDataManager>().mOnStageSectionChanged += UpdateInfoFromStageSectionChange;
         //Vector3 centerPanoramaTexturePos = panoramaTextureObjects[panoramaTextureObjects.Count / 2].transform.position;
 
         //// T
@@ -55,18 +56,22 @@ public class StageBackgroundManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Check for background changes
-        if (mBackgroundSpriteComp.sprite != mStats.BackgroundImage)
+        if (mCurrBackgroundMode == BackgroundMode.StillImage)
         {
-            mBackgroundSpriteComp.sprite = mStats.BackgroundImage; // Set new background image
-            mBackgroundImageObject.transform.localScale = Vector2.one * mStats.BackgroundImageScale; // Set new background image scale
+            // Check for background changes
+            if (mBackgroundSpriteComp.sprite != mStats.BackgroundImage)
+            {
+                mBackgroundSpriteComp.sprite = mStats.BackgroundImage; // Set new background image
+                mBackgroundImageObject.transform.localScale = Vector2.one * mStats.BackgroundImageScale; // Set new background image scale
+            }
+
+            if (mCurrBackgroundScale != mStats.BackgroundImageScale)
+            {
+                mBackgroundImageObject.transform.localScale = Vector2.one * mStats.BackgroundImageScale; // Set new background image scale
+
+            }
         }
 
-        if (mCurrBackgroundScale != mStats.BackgroundImageScale)
-        {
-            mBackgroundImageObject.transform.localScale = Vector2.one * mStats.BackgroundImageScale; // Set new background image scale
-
-        }
     }
 
     void InitPanoramaMode()
@@ -74,8 +79,13 @@ public class StageBackgroundManager : MonoBehaviour
 
     }
 
-    void UpdateInfoFromStageChange(StageDataManager.StageInfo newStage)
+    //void UpdateInfoFromStageChange(StageDataManager.StageInfo newStage)
+    //{
+    //    mStats = newStage.StatsObject;
+    //}
+
+    void UpdateInfoFromStageSectionChange(StageStats newStageSection)
     {
-        mStats = newStage.StatsObject;
+        mStats = newStageSection;
     }
 }
