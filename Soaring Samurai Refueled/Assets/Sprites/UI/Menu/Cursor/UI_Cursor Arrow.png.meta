@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      UI_Cursor Arrow_0: -249238888675034660
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

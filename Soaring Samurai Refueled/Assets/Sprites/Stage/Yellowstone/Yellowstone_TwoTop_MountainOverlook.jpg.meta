@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Yellowstone_TwoTop_MountainOverlook_0: -2280864599875729374
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

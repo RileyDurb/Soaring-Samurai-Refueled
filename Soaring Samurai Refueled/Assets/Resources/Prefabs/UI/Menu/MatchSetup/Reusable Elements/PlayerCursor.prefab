@@ -170,8 +170,8 @@ RectTransform:
   - {fileID: 5701369875085131934}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 32, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -196,21 +196,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CursorImage: {fileID: 2478672055584383800}
+  CursorTransform: {fileID: 6883912463950936765}
   PlayerNumberText: {fileID: 3580738199445054347}
-  mPlayerIndex: -1
-  mVirtualMouseInput: {fileID: 0}
+  ParentCanvasComp: {fileID: 0}
   GamepadSensitivity:
-    Sensitivity: {x: 150, y: 150}
-  mInputAction:
-    m_Name: M Input
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 47fab5ed-de59-47ba-8848-25f46d3db40e
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  mTempUIInputMap: {fileID: -944628639613478452, guid: 4dae5602c43c5ac499f75438427eb7ef, type: 3}
+    Sensitivity: {x: 500, y: 150}
+  mPlayerIndex: -1
 --- !u!114 &6662746901531641534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,7 +209,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3623928189522748461}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 424b6720ff5999446843ba414e58a907, type: 3}
   m_Name: 

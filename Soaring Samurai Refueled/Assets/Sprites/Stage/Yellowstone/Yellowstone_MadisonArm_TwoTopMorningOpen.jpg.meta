@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Yellowstone_MadisonArm_TwoTopMorningOpen_0: 8906503065055127936
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Yellowston_TwoTop_BetweenTreesOverlook_0: 2136075265478275294
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -13,25 +13,38 @@ public class PlayerCursor : MonoBehaviour
     [System.Serializable]
     public class SensitivitySetting
     {
-        public Vector2 Sensitivity = Vector2.one;
+        public float Sensitivity = 500.0f;
     }
     // References ////////////////////////////////////////////////
+    // Cursor
     [SerializeField] Image CursorImage;
+    [SerializeField] RectTransform CursorTransform;
     [SerializeField] TextMeshProUGUI PlayerNumberText;
 
+    // Outside references
+    RectTransform ParentCanvasRect;
+    [SerializeField] Canvas ParentCanvasComp;
 
-    [SerializeField] int mPlayerIndex = -1;
-    bool mInitialized = false;
-    PlayerInput mPlayerInputComp;
-    Vector2 mLastCursorPos = Vector2.zero;
-    Mouse mVirtualMouse;
-    MouseState mScratchMouseState = new MouseState();
-    [SerializeField] VirtualMouseInput mVirtualMouseInput;
-    [SerializeField] RectTransform mParentCanvasRect;
-
+    // Settings
     [SerializeField] SensitivitySetting GamepadSensitivity;
-    [SerializeField] InputAction mInputAction;
-    [SerializeField] InputActionAsset mTempUIInputMap;
+    [SerializeField] SensitivitySetting MouseSensitivity;
+    //[SerializeField] InputAction mInputAction;
+    //[SerializeField] InputActionAsset mTempUIInputMap;
+
+    Mouse mVirtualMouse;
+
+
+    // Player input
+    [SerializeField] int mPlayerIndex = -1;
+    PlayerInput mPlayerInputComp;
+    bool mInitialized = false;
+
+    //[SerializeField] VirtualMouseInput mVirtualMouseInput;
+    // State variables
+    Vector2 mLastCursorPos = Vector2.zero;
+    MouseState mScratchMouseState = new MouseState();
+    bool mLastMouseDown = false;
+
     // Private variables //////////////////////////////////////////
     // Start is called before the first frame update
     void Start()
@@ -41,25 +54,40 @@ public class PlayerCursor : MonoBehaviour
         //    InitializeWithPlayerIndex(mPlayerIndex);
         //}
 
-        mVirtualMouseInput = GetComponent<VirtualMouseInput>();
-        mVirtualMouse = mVirtualMouseInput.virtualMouse;
+        //mVirtualMouseInput = GetComponent<VirtualMouseInput>();
+        //mVirtualMouse = mVirtualMouseInput.virtualMouse;
 
     }
+
 
     private void OnDisable()
     {
-        //mPlayerInputComp.user.UnpairDevice(mVirtualMouse);
+        if (mPlayerInputComp != null)
+        {
+            mPlayerInputComp.user.UnpairDevice(mVirtualMouse);
+        }
 
-        //InputSystem.RemoveDevice(mVirtualMouse);
+        InputSystem.onAfterUpdate -= UpdateMotion;
 
-        //mVirtualMouse = null;
+        InputSystem.RemoveDevice(mVirtualMouse);
+
+        mVirtualMouse = null;
     }
-    // Update is called once per frame
-    void Update()
-    {
-        // Scale cursor so that it works at any resolution ratio
-        CursorImage.transform.localScale = Vector3.one * 1.0f / mParentCanvasRect.localScale.x;
-    }
+
+    //private void OnDestroy()
+    //{
+    //    if (mPlayerInputComp != null)
+    //    {
+    //        mPlayerInputComp.user.UnpairDevice(mVirtualMouse);
+    //    }
+
+    //    InputSystem.onAfterUpdate -= UpdateMotion;
+
+    //    InputSystem.RemoveDevice(mVirtualMouse);
+
+    //    mVirtualMouse = null;
+    //}
+
 
     private void FixedUpdate()
     {
@@ -79,32 +107,120 @@ public class PlayerCursor : MonoBehaviour
                 return;
             }
         }
-        // Clamp within the screen
-        Vector2 virtualMousePosition = mVirtualMouse.position.value;
-        virtualMousePosition.x = Mathf.Clamp(virtualMousePosition.x, 0.0f, Screen.width);
-        virtualMousePosition.y = Mathf.Clamp(virtualMousePosition.y, 0.0f, Screen.height);
 
-        InputState.Change(mVirtualMouse.position, virtualMousePosition);
-        //Vector2 mouseMovementDelta = GetMousePositionDelta();
 
-        //Vector3 currPosition = gameObject.transform.position;
-        //Vector3 deltaAsVector3 = new Vector3(mouseMovementDelta.x, mouseMovementDelta.y, 0.0f);
-        //gameObject.transform.position = currPosition + deltaAsVector3;
-
-        //Vector2 currVirtualCursorPosition = mVirtualMouse.position.value;
-        //Vector2 newVirtualCursorPosition = currVirtualCursorPosition + mouseMovementDelta;
-        //InputState.Change(mVirtualMouse.position, newVirtualCursorPosition);
-
-        //gameObject.GetComponent<RectTransform>().anchoredPosition = newVirtualCursorPosition;
     }
 
-    private void LateUpdate()
+    public void InitializeWithPlayerIndex(int playerIndex)
     {
+        mPlayerIndex = playerIndex;
+
+        PlayerInput targetPlayerInput = PlayerInput.GetPlayerByIndex(mPlayerIndex);
+
+        if (targetPlayerInput == null)
+        {
+            print($"PlayerCursor:InitializeWithPlayerIndex: No player input of selected player index {playerIndex} exists");
+            return;
+        }
+
+        mPlayerInputComp = targetPlayerInput;
+
+        if (mVirtualMouse == null)
+        {
+            mVirtualMouse = (Mouse)InputSystem.AddDevice("VirtualMouse");
+
+        }
+        else if (!mVirtualMouse.added)
+        {
+            InputSystem.AddDevice(mVirtualMouse);
+        }
+        InputUser.PerformPairingWithDevice(mVirtualMouse, targetPlayerInput.user);
+        //mVirtualMouseInput.stickAction = new InputActionProperty(targetPlayerInput.actions.FindAction("Navigate"));
+        //targetPlayerInput.uiInputModule = FindFirstObjectByType<InputSystemUIInputModule>();
+        //InputAction clickAction = targetPlayerInput.actions.FindAction("MenuSelect");
+        //clickAction.started += ApplyMouseClick;
+        //clickAction.canceled += ApplyMouseRelease;
+
+        if (CursorTransform != null)
+        {
+            Vector2 mouseStartingPos = CursorTransform.anchoredPosition + new Vector2(Screen.width / 2, Screen.height / 2);
+            InputState.Change(mVirtualMouse.position, mouseStartingPos);
+            
+        }
+
+        //mInputAction = mTempUIInputMap.FindAction("MenuSelect");
+
+        //InputState.Change(mVirtualMouse.position, gameObject.GetComponent<RectTransform>().anchoredPosition);
+        InputSystem.onAfterUpdate += ()=> { UpdateMotion(); };
+
+        // Set up visual info
+        PlayerNumberText.text = $"P{mPlayerIndex + 1}";
+
+        mInitialized = true;
+    }
         
+
+    public void SetParentCanvas(Canvas parentCanvasComp)
+    {
+        ParentCanvasRect = parentCanvasComp.GetComponent<RectTransform>();
+        ParentCanvasComp = parentCanvasComp;
     }
 
-    // Private helpers //////////////////////////////////////////////
-    Vector2 GetMousePositionDelta()
+    public void UpdateMotion()
+    {
+        if (mVirtualMouse == null)
+        {
+            return;
+        }
+
+
+        Vector2 mouseMovementDelta = GetScaledMousePositionDelta();
+
+
+        Vector2 currVirtualCursorPosition = mVirtualMouse.position.value;
+        Vector2 newVirtualCursorPosition = currVirtualCursorPosition + mouseMovementDelta;
+
+
+        // Clamp within the screen
+        newVirtualCursorPosition.x = Mathf.Clamp(newVirtualCursorPosition.x, 0.0f, Screen.width);
+        newVirtualCursorPosition.y = Mathf.Clamp(newVirtualCursorPosition.y, 0.0f, Screen.height);
+
+        // Update virtual cursor position
+        InputState.Change(mVirtualMouse.position, newVirtualCursorPosition);
+        InputState.Change(mVirtualMouse.delta, mouseMovementDelta);
+
+        // Update the image position
+        SetAnchoredCursorImagePosition(newVirtualCursorPosition);
+
+
+        bool currentlyLeftClicking = false;
+        Gamepad representedGamepad = mPlayerInputComp.GetDevice<Gamepad>();
+
+        if (representedGamepad != null)
+        {
+            currentlyLeftClicking = representedGamepad.aButton.isPressed;
+        }
+
+        Keyboard representedKeyboard = mPlayerInputComp.GetDevice<Keyboard>();
+        if (currentlyLeftClicking == false && representedKeyboard != null)
+        {
+            currentlyLeftClicking = representedKeyboard.enterKey.isPressed;
+        }
+
+
+        if (mLastMouseDown != currentlyLeftClicking)
+        {
+            mVirtualMouse.CopyState<MouseState>(out mScratchMouseState);
+            mScratchMouseState.WithButton(MouseButton.Left, currentlyLeftClicking);
+            InputState.Change(mVirtualMouse, mScratchMouseState);
+            mLastMouseDown = currentlyLeftClicking;
+        }
+
+
+    }
+    // PrivateHelpers ////////////////////////////////////////////////////////////////////////////
+
+    Vector2 GetScaledMousePositionDelta()
     {
 
         Vector2 currMouseDelta = Vector2.zero;
@@ -125,55 +241,46 @@ public class PlayerCursor : MonoBehaviour
 
         if (representedGamepad != null)
         {
-            currMouseDelta += representedGamepad.leftStick.value * GamepadSensitivity.Sensitivity * Time.deltaTime;
+            currMouseDelta += representedGamepad.leftStick.value * (GamepadSensitivity.Sensitivity * Time.unscaledDeltaTime);
+        }
+
+
+        Keyboard representedKeyboard = mPlayerInputComp.GetDevice<Keyboard>();
+        if (representedKeyboard != null)
+        {
+            Vector2 keyboardDirectionalInput = Vector2.zero;
+            keyboardDirectionalInput.x = representedKeyboard.dKey.value + -representedKeyboard.aKey.value;
+            keyboardDirectionalInput.y = representedKeyboard.wKey.value + -representedKeyboard.sKey.value;
+
+            keyboardDirectionalInput.Normalize(); // Normalize so speed is the same in diagonals as it is in the cardinal directions
+
+            currMouseDelta += keyboardDirectionalInput * MouseSensitivity.Sensitivity * Time.unscaledDeltaTime;
         }
 
 
         return currMouseDelta;
 
     }
+    
 
-    public void InitializeWithPlayerIndex(int playerIndex)
+    private void SetAnchoredCursorImagePosition(Vector2 cursorPosition)
     {
-        mPlayerIndex = playerIndex;
+        // Update cursor object with image position
+        gameObject.GetComponent<RectTransform>().anchoredPosition = cursorPosition;
 
-        PlayerInput targetPlayerInput = PlayerInput.GetPlayerByIndex(mPlayerIndex);
+        // Scale cursor so that it works at any resolution ratio
+        CursorImage.transform.localScale = Vector3.one * 1.0f / ParentCanvasRect.localScale.x;
 
-        if (targetPlayerInput == null)
-        {
-            print($"PlayerCursor:InitializeWithPlayerIndex: No player input of selected player index {playerIndex} exists");
-            return;
-        }
+        //Vector2 anchoredPosition;
+        //RectTransformUtility.ScreenPointToLocalPointInRectangle(ParentCanvasRect,
+        //    cursorPosition, ParentCanvasComp.renderMode == RenderMode.ScreenSpaceOverlay ? null : ParentCanvasComp.worldCamera,
+        //    out anchoredPosition);
 
-        if (mVirtualMouse == null)
-        {
-            //mVirtualMouse = (Mouse)InputSystem.AddDevice("VirtualMouse");
-            //mVirtualMouse = GetComponentInParent<VirtualMouseInput>().virtualMouse;
-            //InputUser.PerformPairingWithDevice(mVirtualMouse, targetPlayerInput.user);
-            //targetPlayerInput.uiInputModule = FindFirstObjectByType<InputSystemUIInputModule>();
-            //InputAction clickAction = targetPlayerInput.actions.FindAction("MenuSelect");
-            //clickAction.started += ApplyMouseClick;
-            //clickAction.canceled += ApplyMouseRelease;
-
-            //mInputAction = mTempUIInputMap.FindAction("MenuSelect");
-
-            //InputState.Change(mVirtualMouse.position, gameObject.GetComponent<RectTransform>().anchoredPosition);
-        }
-        ;
-        mPlayerInputComp = targetPlayerInput;
-
-        PlayerNumberText.text = $"P{mPlayerIndex + 1}";
-
-        mInitialized = true;
+        //CursorTransform.anchoredPosition = anchoredPosition;
     }
 
-    public void SetParentCanvas(RectTransform parentCanvas)
-    {
-        mParentCanvasRect = parentCanvas;
-    }
 
-    // PrivateHelpers
-    void ApplyMouseClick(InputAction.CallbackContext context)
+    private void ApplyMouseClick(InputAction.CallbackContext context)
     {
         mVirtualMouse.CopyState<MouseState>(out mScratchMouseState);
         mScratchMouseState.WithButton(MouseButton.Left, true);
@@ -182,7 +289,7 @@ public class PlayerCursor : MonoBehaviour
         //mInputAction.
     }
 
-    void ApplyMouseRelease(InputAction.CallbackContext context)
+    private void ApplyMouseRelease(InputAction.CallbackContext context)
     {
         mVirtualMouse.CopyState<MouseState>(out mScratchMouseState);
         mScratchMouseState.WithButton(MouseButton.Left, false);

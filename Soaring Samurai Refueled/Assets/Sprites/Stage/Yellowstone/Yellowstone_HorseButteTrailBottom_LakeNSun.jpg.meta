@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Yellowstone_HorseButteTrailBottom_LakeNSun_0: 6899970430083671773
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

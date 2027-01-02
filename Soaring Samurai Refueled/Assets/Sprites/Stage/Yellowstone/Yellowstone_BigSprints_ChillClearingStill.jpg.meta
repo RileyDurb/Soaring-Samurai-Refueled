@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Yellowstone_BigSprints_ChillClearingStill_0: 7725926394177363188
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

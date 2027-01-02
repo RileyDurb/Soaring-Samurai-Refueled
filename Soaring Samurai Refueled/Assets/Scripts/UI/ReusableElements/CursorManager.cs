@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class CursorManager : MonoBehaviour
@@ -15,6 +16,8 @@ public class CursorManager : MonoBehaviour
     //MenuManager.MenuLayers
 
     Dictionary<int, PlayerCursor> mSpawnedPlayerCursors = new Dictionary<int, PlayerCursor>();
+
+    ActionList mActionList = new ActionList();
 
     //private void OnEnable()
     //{
@@ -39,6 +42,17 @@ public class CursorManager : MonoBehaviour
         }
     }
 
+    public void OnDestroy()
+    {
+        // Destroy each spawned cursor
+        int numSpawnedCursors = mSpawnedPlayerCursors.Count;
+        for (int i = 0; i < numSpawnedCursors;i++)
+        {
+            Destroy(mSpawnedPlayerCursors[i].gameObject);
+            mSpawnedPlayerCursors[i] = null;
+        }
+    }
+
     private void OnDisable()
     {
         if (PlayerInputManager.instance != null)
@@ -51,6 +65,7 @@ public class CursorManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        mActionList.Update(Time.unscaledDeltaTime);
         //print($"CurrPlayerCount: {PlayerInputManager.instance.playerCount}");
         if (Keyboard.current.leftBracketKey.wasReleasedThisFrame)    
         {
@@ -103,7 +118,12 @@ public class CursorManager : MonoBehaviour
         playerCursorComp.InitializeWithPlayerIndex(newPlayerInputComp.playerIndex);
 
         // Set the parent canvas so it can scale itself properly with the resolution
-        playerCursorComp.SetParentCanvas(LevelScopeManagers.Instance.GetComponent<MenuManager>().GetParentCanvas().GetComponent<RectTransform>());
+        GameObject parentCanvasObject = LevelScopeManagers.Instance.GetComponent<MenuManager>().GetParentCanvas();
+        playerCursorComp.SetParentCanvas(parentCanvasObject.GetComponent<Canvas>());
+
+        //InputAction navigateAction = newPlayerInputComp.actions.FindAction("Navigate");
+        //navigateAction.Disable();
+        mActionList.AddActionCallback(() => { DisableCursorBlockedActions(newPlayerInputComp); }, 1.0f);
     }
 
     void DeactivatePlayerCursor(PlayerInput newPlayerInputComp)
@@ -120,7 +140,28 @@ public class CursorManager : MonoBehaviour
 
         // Set cursor to inactive
         playerCursorComp.gameObject.SetActive(false);
+
+        playerCursorComp = mSpawnedPlayerCursors[newPlayerInputComp.playerIndex];
+        //InputAction navigateAction = newPlayerInputComp.actions.FindAction("Navigate");
+        //navigateAction.Enable();
+
+        mActionList.AddActionCallback(() => { EnableCursorBlockedActions(newPlayerInputComp); }, 1.0f);
     }
 
+    void DisableCursorBlockedActions(PlayerInput playerInputToDisableOn)
+    {
+        InputAction navigateAction = playerInputToDisableOn.actions.FindAction("Navigate");
+        navigateAction.Disable();
+
+        EventSystem.current.sendNavigationEvents = false;
+    }
+
+    void EnableCursorBlockedActions(PlayerInput playerInputToEnableOn)
+    {
+        InputAction navigateAction = playerInputToEnableOn.actions.FindAction("Navigate");
+        navigateAction.Enable();
+        EventSystem.current.sendNavigationEvents = true;
+
+    }
 
 }

@@ -69,7 +69,8 @@ public class ActiveInputTypeManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        mAnyInputListenerUnsubscriber.Dispose();
+        // NOTE: For some reason OnDestroy gets called twice when going from the level setup main menu back to the main menu
+        mAnyInputListenerUnsubscriber?.Dispose();
     }
 
     public static ControlMethodTypes GetControlMethodTypeFromInputDevice(InputDevice deviceToCheck)
